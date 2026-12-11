@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>마음경계 연구소 · 무료 심리테스트 3종 (관계 경계선 · 마음 배터리 · 완벽주의)</title>
-<meta name="description" content="관계에서 유독 지치는 이유, 쉬어도 풀리지 않는 피로, 나를 몰아세우는 습관까지. 상담심리 이론을 일상 언어로 풀어낸 무료 자가진단 3종. 로그인 없이 약 2분이면 끝나요.">
+<title>마음경계 연구소 · 심리테스트 3종 (관계 경계선 · 마음 배터리 · 완벽주의)</title>
+<meta name="description" content="관계에서 유독 지치는 이유, 쉬어도 풀리지 않는 피로, 나를 몰아세우는 습관까지. 상담심리 이론을 일상 언어로 풀어낸 자가진단 3종. 로그인 없이 약 2분이면 끝나요.">
 <meta name="theme-color" content="#f3ebe0">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
@@ -12,15 +12,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="마음경계 연구소 · 무료 심리테스트 3종">
+<meta property="og:title" content="마음경계 연구소 · 심리테스트 3종">
 <meta property="og:description" content="관계 경계선 · 마음 배터리 · 완벽주의. 질문 몇 개로 내 마음의 지도 한 장을 그려 드려요. 로그인 없이 약 2분.">
 <!-- 배포 후에는 아래 og:image 를 https://내주소/assets/og-image.png 처럼 절대 주소로 바꿔 주세요 -->
 <meta property="og:image" content="https://moonbadalab-droi.github.io/assets/og-image.png?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="마음경계 연구소 무료 심리테스트 3종">
+<meta property="og:image:alt" content="마음경계 연구소 심리테스트 3종">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="마음경계 연구소 · 무료 심리테스트 3종">
+<meta name="twitter:title" content="마음경계 연구소 · 심리테스트 3종">
 <meta name="twitter:description" content="관계 경계선 · 마음 배터리 · 완벽주의. 로그인 없이 약 2분이면 끝나는 마음 자가진단.">
 <meta name="twitter:image" content="https://moonbadalab-droi.github.io/assets/og-image.png?v=9">
 
@@ -275,20 +275,23 @@
     word-break: keep-all;
   }
 
-  .types {
+  /* 유형 이름 대신 스포일러 없는 한 줄 안내 */
+  .find {
     display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 14px;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--c);
+    word-break: keep-all;
   }
 
-  .type-tag {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    background: var(--surface-2);
-    border-radius: 8px;
-    padding: 3px 8px;
+  .find::before {
+    content: "✓";
+    flex-shrink: 0;
+    font-weight: 800;
   }
 
   .card-foot {
@@ -483,7 +486,6 @@
       질문 몇 개로 내 마음의 지도 한 장을 그려 드려요.
     </p>
     <div class="hero-chips">
-      <span class="chip">무료</span>
       <span class="chip">로그인 없음</span>
       <span class="chip">결과는 내 브라우저에만</span>
     </div>
@@ -509,12 +511,7 @@
         좋은 사람이고 싶은 마음과 나를 지키고 싶은 마음 사이에서 자꾸 에너지가 샌다면.
         내 경계선 패턴과 오늘 바로 써먹을 한 마디를 찾아 드려요.
       </p>
-      <div class="types">
-        <span class="type-tag">스펀지형</span>
-        <span class="type-tag">투명벽형</span>
-        <span class="type-tag">철벽형</span>
-        <span class="type-tag">롤러코스터형</span>
-      </div>
+      <p class="find">지금 내 경계선 패턴과 거절 연습법 찾기</p>
       <div class="card-foot">
         <span class="meta">8문항 · 약 2분 · 4유형</span>
         <span class="go">내 경계선 확인하기 →</span>
@@ -535,12 +532,7 @@
         주말 내내 쉬었는데도 월요일이 무섭고, 사소한 일에도 에너지가 바닥난다면.
         내 배터리가 어떤 방식으로 닳고 있는지 확인해 보세요.
       </p>
-      <div class="types">
-        <span class="type-tag">저전력형</span>
-        <span class="type-tag">과열형</span>
-        <span class="type-tag">누전형</span>
-        <span class="type-tag">무감각형</span>
-      </div>
+      <p class="find">방전 원인과 내게 맞는 5분 회복 루틴 찾기</p>
       <div class="card-foot">
         <span class="meta">12문항 · 약 2분 · 4유형</span>
         <span class="go">내 배터리 점검하기 →</span>
@@ -561,12 +553,7 @@
         남들에겐 "괜찮아"라고 말해 주면서, 유독 나에게만 잔인한 잣대를 들이대고 있다면.
         내 안의 감독관이 얼마나 엄격한지 확인해 보세요.
       </p>
-      <div class="types">
-        <span class="type-tag">감독관형</span>
-        <span class="type-tag">눈치형</span>
-        <span class="type-tag">미루기형</span>
-        <span class="type-tag">자책형</span>
-      </div>
+      <p class="find">완벽주의가 작동하는 방식과 자기자비 연습법 찾기</p>
       <div class="card-foot">
         <span class="meta">12문항 · 약 2분 · 4유형</span>
         <span class="go">내 감독관 확인하기 →</span>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>1호 관계 경계선 유형 테스트 · 마음경계 연구소</title>
-<meta name="description" content="나는 왜 관계에서 유독 빨리 지칠까? 8문항 2분이면 내 경계선 패턴(스펀지형·투명벽형·철벽형·롤러코스터형)과 오늘 바로 써먹을 한 마디까지 확인할 수 있어요.">
+<meta name="description" content="나는 왜 관계에서 유독 빨리 지칠까? 8문항 2분이면 내 경계선 패턴과 오늘 바로 써먹을 거절 한 마디를 확인할 수 있어요.">
 <meta name="theme-color" content="#f3ebe0">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
@@ -297,13 +297,63 @@
     line-height: 1.5;
     font-weight: 500;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     transition: border-color 0.15s, transform 0.1s, background 0.15s;
   }
+
+  .choice-label { flex: 1 1 auto; min-width: 0; }
+
+  .choice-check {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--accent);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .choice-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .choice-btn.selected .choice-label { font-weight: 700; }
+
+  .choice-btn.selected .choice-check { opacity: 1; transform: scale(1); }
 
   .choice-btn:active {
     transform: scale(0.985);
     border-color: var(--accent);
   }
+
+  .back-row {
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .btn-ghost {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .btn-ghost:active { color: var(--accent); }
 
   /* Result */
   .result-hero {
@@ -551,6 +601,9 @@
     </div>
     <h2 class="q-title serif" id="q-text"></h2>
     <div class="choices" id="q-choices"></div>
+    <div class="back-row">
+      <button class="btn-ghost" id="btn-prev" type="button">← 이전 문항</button>
+    </div>
   </section>
 
   <!-- Result -->
@@ -731,16 +784,26 @@
   ];
 
   let step = 0;
-  let scores = { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
+  let answers = new Array(QUESTIONS.length).fill(-1);
 
   const elIntro = document.getElementById("screen-intro");
   const elQuiz = document.getElementById("screen-quiz");
   const elResult = document.getElementById("screen-result");
   const elUpsell = document.getElementById("screen-upsell");
 
+  function computeScores() {
+    const s = { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
+    answers.forEach((pick, i) => {
+      if (pick >= 0) s[QUESTIONS[i].opts[pick].k] += 1;
+    });
+    return s;
+  }
+
   function startQuiz() {
     step = 0;
-    scores = { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
+    answers = new Array(QUESTIONS.length).fill(-1);
+    pickLock = false;
+    pickToken++;
     elIntro.classList.add("hidden");
     elResult.classList.add("hidden");
     elUpsell.classList.add("hidden");
@@ -754,25 +817,57 @@
     document.getElementById("prog-fill").style.width = `${((step + 1) / QUESTIONS.length) * 100}%`;
     document.getElementById("prog-num").textContent = `${step + 1} / ${QUESTIONS.length}`;
     document.getElementById("q-text").textContent = item.q;
+    document.getElementById("btn-prev").style.visibility = step === 0 ? "hidden" : "visible";
 
     const wrap = document.getElementById("q-choices");
     wrap.innerHTML = "";
-    item.opts.forEach(opt => {
+    item.opts.forEach((opt, j) => {
+      const on = answers[step] === j;
       const btn = document.createElement("button");
-      btn.className = "choice-btn";
+      btn.className = on ? "choice-btn selected" : "choice-btn";
       btn.type = "button";
-      btn.textContent = opt.t;
-      btn.addEventListener("click", () => {
-        scores[opt.k] += 1;
-        step += 1;
-        if (step < QUESTIONS.length) {
-          renderQuestion();
-        } else {
-          showResult();
-        }
-      });
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      const label = document.createElement("span");
+      label.className = "choice-label";
+      label.textContent = opt.t;
+      const check = document.createElement("span");
+      check.className = "choice-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "✓";
+      btn.appendChild(label);
+      btn.appendChild(check);
+      btn.addEventListener("click", () => pickOption(btn, j));
       wrap.appendChild(btn);
     });
+  }
+
+  // 선택 표시를 잠깐 보여 준 뒤 다음 문항으로 넘어간다 (연타 중복 방지)
+  let pickLock = false;
+  let pickToken = 0;
+  const PICK_DELAY = 220;
+
+  function pickOption(btn, choiceIndex) {
+    if (pickLock) return;
+    pickLock = true;
+    const token = ++pickToken;
+    answers[step] = choiceIndex;
+    const all = document.getElementById("q-choices").querySelectorAll(".choice-btn");
+    for (let i = 0; i < all.length; i++) {
+      const on = all[i] === btn;
+      all[i].classList.toggle("selected", on);
+      all[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    setTimeout(() => {
+      if (token !== pickToken) return;
+      pickLock = false;
+      if (step < QUESTIONS.length - 1) {
+        step += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResult();
+      }
+    }, PICK_DELAY);
   }
 
   function renderTypeDetail(key) {
@@ -796,7 +891,7 @@
     elQuiz.classList.add("hidden");
     elResult.classList.remove("hidden");
 
-    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const sorted = Object.entries(computeScores()).sort((a, b) => b[1] - a[1]);
     const topKey = sorted[0][0];
     const topScore = sorted[0][1];
     const topPct = Math.round((topScore / QUESTIONS.length) * 100);
@@ -850,6 +945,13 @@
   }
 
   document.getElementById("btn-start").addEventListener("click", startQuiz);
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    if (pickLock) return;
+    if (step > 0) {
+      step -= 1;
+      renderQuestion();
+    }
+  });
   document.getElementById("btn-retry").addEventListener("click", startQuiz);
   document.getElementById("btn-toggle-all").addEventListener("click", () => {
     document.getElementById("all-types-list").classList.toggle("hidden");
