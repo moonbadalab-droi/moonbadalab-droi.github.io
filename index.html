@@ -128,14 +128,16 @@
     background-image: radial-gradient(120% 90% at 50% -20%, var(--surface-2), transparent 62%);
   }
 
+  /* 수달 프로필: 크림색 원형 배경은 살리고, 테두리 선(border/ring)은 넣지 않음 */
   .hero-otter {
     width: 124px;
     height: 124px;
     display: block;
     margin: 0 auto 10px;
-    background: transparent;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: 50%;
+    background: #f6efe2;
+    border: 0;
+    box-shadow: 0 6px 18px rgba(43, 36, 32, 0.06);
   }
 
   .eyebrow {
@@ -360,7 +362,9 @@
     width: 68px;
     height: 68px;
     flex-shrink: 0;
-    background: transparent;
+    border-radius: 50%;
+    background: #f6efe2;
+    border: 0;
   }
 
   .about p {
@@ -471,7 +475,7 @@
 
   <!-- Hero -->
   <header class="hero">
-    <img class="hero-otter" src="assets/otter.png?v=2" alt="마음경계 연구소 수달 소장님" width="124" height="124">
+    <img class="hero-otter" src="assets/otter.png?v=3" alt="마음경계 연구소 수달 소장님" width="124" height="124">
     <span class="eyebrow">상담심리 기반 · 약 2분</span>
     <h1 class="serif">요즘 내 마음은<br>어디서 새고 있을까?</h1>
     <p class="lead">
@@ -574,7 +578,7 @@
   <section class="card">
     <h2 class="serif">🦦 수달 소장님 소개</h2>
     <div class="about">
-      <img src="assets/otter.png?v=2" alt="수달 소장님" width="68" height="68">
+      <img src="assets/otter.png?v=3" alt="수달 소장님" width="68" height="68">
       <div>
         <p>
           물 위에서 손을 잡되 자기 자리는 지키는 수달처럼, <strong>따뜻한 경계선</strong>을 함께 그려 보는 사람이 되고 싶어요.
@@ -585,7 +589,6 @@
           <span class="credit">전문상담교사</span>
           <span class="credit">청소년상담사</span>
           <span class="credit">임상심리사 2급</span>
-          <span class="credit">커뮤니케이션디자인</span>
         </div>
       </div>
     </div>
