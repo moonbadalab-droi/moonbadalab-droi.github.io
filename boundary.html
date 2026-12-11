@@ -463,6 +463,17 @@
     border-color: var(--accent);
   }
 
+  .stable-note {
+    margin: 14px 4px 0;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text-dim);
+    word-break: keep-all;
+  }
+
+  .stable-note b { color: var(--sage); }
+
   /* 페이지 하단 */
   .page-foot {
     display: flex;
@@ -553,12 +564,12 @@
     </div>
 
     <div class="section-block">
-      <div class="section-label">🧠 왜 자꾸 지칠까요?</div>
+      <div class="section-label" id="lbl-why">🧠 왜 자꾸 지칠까요?</div>
       <div class="insight-box" id="res-why"></div>
     </div>
 
     <div class="section-block">
-      <div class="section-label">💬 오늘 바로 써먹는 한 마디</div>
+      <div class="section-label" id="lbl-script">💬 오늘 바로 써먹는 한 마디</div>
       <div class="script-box" id="res-script"></div>
     </div>
 
@@ -566,6 +577,10 @@
       <button class="btn btn-soft" id="btn-retry" type="button">🔄 다시 하기</button>
       <button class="btn btn-soft" id="btn-toggle-all" type="button">👀 4가지 유형 다 보기</button>
     </div>
+
+    <p class="stable-note hidden" id="stable-note">
+      혹시 특정 관계에서만 유독 지친다면, 아래 <b>4가지 유형 다 보기</b>로 다른 패턴도 살펴보세요.
+    </p>
 
     <div class="all-types hidden" id="all-types-list"></div>
   </section>
@@ -624,6 +639,16 @@
       why: "관계의 안정감을 내 안이 아니라 '상대의 즉각적인 반응'에서 확인하려는 마음이 커요. 상대의 작은 거리감도 거절의 신호처럼 크게 느껴져 감정 소모가 커져요.",
       script: "\"방금 답장이 늦어서 잠깐 신경 쓰였는데, 바쁜 거지? 나는 이럴 때 미리 한 마디만 해 주면 마음이 훨씬 편해.\""
     }
+  };
+
+  // 특정 유형이 두드러지지 않는 '안정형' 결과
+  const STABLE = {
+    icon: "🌿",
+    name: "균형 잡힌 경계선 (안정형)",
+    tag: "안정형 · 지금의 균형이 이미 건강해요",
+    sub: "건강한 거리두기가 이미 잘 잡혀 있어요! 4가지 지침 유형 모두 두드러지지 않았어요.",
+    why: "상대의 감정과 내 감정을 구분해서 듣고, 버거운 순간에는 짧게 ‘지금은 어렵다’고 말할 수 있는 상태예요. 이 균형은 그냥 유지되는 게 아니라, 작은 거절을 여러 번 해 본 결과예요. 앞으로도 상대가 불편해할까 봐 설명을 길게 붙이지 말고, 한 문장으로만 말하는 습관을 지켜 주세요.",
+    script: "\"이번 주는 내 일정이 이미 꽉 찼어. 다음 주 수요일 이후면 가능할 것 같아!\" — 지금처럼 필요한 순간에 짧게 말하고, 미안함을 길게 설명하지 않는 것만으로도 이 균형은 지켜져요."
   };
 
   const QUESTIONS = [
@@ -747,13 +772,15 @@
   }
 
   function renderTypeDetail(key) {
-    const t = TYPES[key];
+    const t = key === "stable" ? STABLE : TYPES[key];
     document.getElementById("res-icon").textContent = t.icon;
     document.getElementById("res-tag").textContent = t.tag;
     document.getElementById("res-name").textContent = t.name;
     document.getElementById("res-sub").textContent = t.sub;
     document.getElementById("res-why").textContent = t.why;
     document.getElementById("res-script").textContent = t.script;
+    document.getElementById("lbl-why").textContent = key === "stable" ? "🌿 지금의 균형, 이렇게 지키면 좋아요" : "🧠 왜 자꾸 지칠까요?";
+    document.getElementById("lbl-script").textContent = key === "stable" ? "💬 이 균형을 지키는 한 마디" : "💬 오늘 바로 써먹는 한 마디";
 
     document.querySelectorAll(".mini-type-card").forEach(c => {
       c.classList.toggle("active", c.dataset.type === key);
@@ -763,15 +790,25 @@
   function showResult() {
     elQuiz.classList.add("hidden");
     elResult.classList.remove("hidden");
-    elUpsell.classList.remove("hidden");
 
     const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
     const topKey = sorted[0][0];
+    const topScore = sorted[0][1];
+    const topPct = Math.round((topScore / QUESTIONS.length) * 100);
+
+    // 최고 점수가 0점이거나 25% 이하(모든 유형이 고르게 낮음)면 유형 대신 안정형 결과를 보여 줌
+    const isStable = topScore === 0 || topPct <= 25;
+    const view = isStable ? STABLE : TYPES[topKey];
+
+    elUpsell.classList.toggle("hidden", isStable);
+    document.getElementById("stable-note").classList.toggle("hidden", !isStable);
 
     // 최근 결과를 내 브라우저에만 저장 (허브 페이지에서 표시)
     try {
       localStorage.setItem("mgb_result_boundary", JSON.stringify({
-        name: TYPES[topKey].name,
+        name: view.name,
+        icon: view.icon || "",
+        stable: isStable,
         at: new Date().toISOString()
       }));
     } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
@@ -803,7 +840,7 @@
       card.addEventListener("click", () => renderTypeDetail(card.dataset.type));
     });
 
-    renderTypeDetail(topKey);
+    renderTypeDetail(isStable ? "stable" : topKey);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 

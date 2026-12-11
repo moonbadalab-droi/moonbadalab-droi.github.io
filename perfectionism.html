@@ -233,6 +233,20 @@
   .sell-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
   .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+  .mini-type-card {
+    background: var(--surface-2); border-radius: 14px;
+    padding: 12px 14px; font-size: 13px;
+  }
+  .mini-type-card strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .mini-type-sub { font-size: 12px; color: var(--muted); }
+  .all-types { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .stable-note {
+    margin: 14px 4px 0; text-align: center;
+    font-size: 12.5px; line-height: 1.65; color: var(--muted);
+    word-break: keep-all;
+  }
+  .stable-note b { color: var(--sage); }
   .cta-link {
     display: block; text-align: center; text-decoration: none;
     border-radius: 14px; padding: 13px 16px; font-size: 14.5px; font-weight: 700;
@@ -328,14 +342,20 @@
       <span id="r-rx"></span>
     </div>
 
-    <strong style="font-size:14px; display:block; margin-bottom:8px;">오늘 3분 자기자비(Self-Compassion) 연습</strong>
+    <strong style="font-size:14px; display:block; margin-bottom:8px;" id="lbl-routine">오늘 3분 자기자비(Self-Compassion) 연습</strong>
     <ul class="routine-list" id="r-routines"></ul>
 
-    <div class="sell-box">
+    <div class="sell-box" id="sell-box">
       <span class="sell-badge">준비 중</span>
       <b>📓 「14일 완벽주의 내려놓기 노트」</b>
       <p>하루 한 장씩 자기자비 문장을 채워 가는 14일 PDF 노트예요. 크몽 · 스마트스토어 입점을 준비하고 있어요.</p>
     </div>
+
+    <p class="stable-note hidden" id="stable-note">
+      지금은 특정 유형이 두드러지지 않아요. 특정 상황에서만 유독 나를 몰아세우고 있다면 아래 <b>4가지 유형 다 보기</b>도 참고해 보세요.
+    </p>
+    <button class="btn-ghost hidden" id="btn-all-types" style="margin-top:10px;">👀 4가지 유형 다 보기</button>
+    <div class="all-types hidden" id="all-types-list"></div>
 
     <div class="cta-stack">
       <span class="cta-link cta-soon" aria-disabled="true">🛍️ 크몽 · 스마트스토어에서 보기 (링크 연결 예정)</span>
@@ -430,6 +450,19 @@ const TYPES = {
   }
 };
 
+// 특정 유형이 두드러지지 않는 '안정형' 결과
+const STABLE = {
+  name: "유연 · 자기친절 상태",
+  badge: "🕊️ 안정 · 자기친절 양호",
+  color: "#2e7a62",
+  sub: "지금은 스스로를 몰아세우는 신호가 거의 없어요",
+  desc: "과도한 완벽주의나 자기비판 신호가 거의 나타나지 않았어요! 지금의 건강한 기준을 잘 유지하고 계십니다.",
+  rx: "지금의 기준은 건강해요. 잘한 일을 당연하게 넘기지 말고, 하루 한 번은 스스로에게 ‘수고했다’고 말해 주세요.",
+  routines: [
+    "하루 한 번, 오늘 잘한 일 하나를 소리 내어 인정해 주기"
+  ]
+};
+
 let idx = 0;
 let answers = new Array(QUESTIONS.length).fill(0);
 const $ = (id) => document.getElementById(id);
@@ -475,19 +508,28 @@ function showResult() {
 
   const order = ["director", "eyes", "delay", "blame"];
   const topKey = order.reduce((a, b) => sums[b] > sums[a] ? b : a, "director");
-  const t = TYPES[topKey];
+
+  // 유형당 3문항 × 1~4점 => 0~9점으로 환산했을 때 최고 유형이 25% 이하면 유형 대신 안정형 결과
+  const PER_TYPE = 3, MIN_SCORE = 1, MAX_SCORE = 4;
+  const netTop = Math.max(...order.map(k => sums[k] - PER_TYPE * MIN_SCORE));
+  const netMax = PER_TYPE * (MAX_SCORE - MIN_SCORE);
+  const maxPct = Math.round((netTop / netMax) * 100);
+  const isStable = netTop <= 0 || maxPct <= 25;
+  const t = isStable ? STABLE : TYPES[topKey];
   const totalScore = answers.reduce((a, b) => a + b, 0);
   const strictPct = Math.round((totalScore / 48) * 100);
 
   try {
     localStorage.setItem("mgb_result_perfectionism", JSON.stringify({
       name: t.name,
+      icon: isStable ? "🕊️" : "",
+      stable: isStable,
       at: new Date().toISOString()
     }));
   } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
 
   $("r-badge").textContent = t.badge;
-  $("r-title").textContent = `당신은 「${t.name}」`;
+  $("r-title").textContent = isStable ? `지금은 「${t.name}」` : `당신은 「${t.name}」`;
   $("r-desc").textContent = t.desc;
   $("r-strict-pct").textContent = `${strictPct}%`;
   const fill = $("r-strict-fill");
@@ -517,6 +559,16 @@ function showResult() {
     ul.appendChild(li);
   });
 
+  // 안정형일 때는 노트 안내 대신 유지 팁과 '4가지 유형 다 보기'를 보여 줌
+  $("lbl-routine").textContent = isStable ? "유지 팁 한 가지" : "오늘 3분 자기자비(Self-Compassion) 연습";
+  $("sell-box").classList.toggle("hidden", isStable);
+  $("stable-note").classList.toggle("hidden", !isStable);
+  $("btn-all-types").classList.toggle("hidden", !isStable);
+  $("all-types-list").classList.add("hidden");
+  $("all-types-list").innerHTML = order.map(k =>
+    `<div class="mini-type-card"><strong>${TYPES[k].badge} ${TYPES[k].name}</strong><div class="mini-type-sub">${TYPES[k].sub}</div></div>`
+  ).join("");
+
   show("view-result");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -524,6 +576,7 @@ function showResult() {
 $("btn-start").onclick = () => { idx = 0; answers.fill(0); renderQ(); show("view-quiz"); };
 $("btn-prev").onclick = () => { if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => { idx = 0; answers.fill(0); show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
 </script>
 </body>
 </html>
