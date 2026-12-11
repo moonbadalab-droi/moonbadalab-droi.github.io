@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3호 완벽주의 · 자기비판 테스트 · 마음경계 연구소</title>
 <meta name="description" content="남들에겐 괜찮다고 말하면서 유독 나에게만 잔인한 잣대를 들이댄다면. 12문항 2분이면 내 안의 감독관이 얼마나 엄격한지와 3분 자기자비 연습을 알려 드려요.">
-<meta name="theme-color" content="#f3ebe0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151210">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <meta property="og:type" content="website">
@@ -31,39 +32,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
 
 <style>
+  /* 다크 모드를 기본값으로 고정 — 기기·브라우저의 라이트/다크 설정과 무관하게 항상 다크로 표시 */
   :root {
-    --bg: #f3ebe0;
-    --surface: #ffffff;
-    --surface-2: #efe4d2;
-    --ink: #2b2420;
-    --muted: #76685f;
-    --sage: #2e7a62;
-    --sage-soft: #e4f2ec;
-    --terra: #d15b47;
-    --terra-soft: #fbeae6;
-    --blue: #2f7596;
-    --amber: #c97a2b;
-    --plum: #7a5482;
-    --line: #e4dacb;
-    --shadow: 0 8px 24px rgba(43, 36, 32, 0.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #151210;
-      --surface: #25201c;
-      --surface-2: #2d2723;
-      --ink: #f4ede6;
-      --muted: #b0a298;
-      --sage: #58b395;
-      --sage-soft: #1f332c;
-      --terra: #e87c69;
-      --terra-soft: #38231f;
-      --blue: #6ab0d1;
-      --amber: #e39e54;
-      --plum: #b58cc0;
-      --line: #3a322d;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+    color-scheme: dark;
+    --bg: #151210;
+    --surface: #25201c;
+    --surface-2: #2d2723;
+    --ink: #f4ede6;
+    --muted: #b0a298;
+    --sage: #58b395;
+    --sage-soft: #1f332c;
+    --terra: #e87c69;
+    --terra-soft: #38231f;
+    --blue: #6ab0d1;
+    --amber: #e39e54;
+    --plum: #b58cc0;
+    --line: #3a322d;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -419,7 +404,7 @@ const TYPES = {
   director: {
     name: "감독관형",
     badge: "🎬 기준 집착 · 자기지향 완벽주의",
-    color: "#7a5482",
+    color: "#b58cc0",
     sub: "기준을 한없이 높여 놓고 스스로를 매일 감시하는 상태",
     desc: "성실하고 책임감이 아주 강하지만, 90점을 받아도 남은 10점만 보느라 스스로에게 좀처럼 ‘수고했다’고 말해 주지 못하는 타입이에요.",
     rx: "감독관의 일은 ‘실수 색출’이 아니라 ‘완주 돕기’예요. 오늘은 100점이 아니라 ‘70점짜리 완성’에 통과 도장을 찍어 보세요.",
@@ -431,7 +416,7 @@ const TYPES = {
   eyes: {
     name: "눈치형",
     badge: "👀 타인 시선 · 사회부과 완벽주의",
-    color: "#2f7596",
+    color: "#6ab0d1",
     sub: "타인의 실망을 막기 위해 빈틈을 허용하지 않는 상태",
     desc: "내가 진짜 원하는 것보다 ‘남 눈에 어떻게 보일까’가 기준이 되어 있어요. 칭찬을 받아도 안도감 대신 다음 기준이 올라가는 느낌을 받곤 해요.",
     rx: "세상 모든 사람의 기대를 다 맞출 수 있는 사람은 없어요. 남의 시선 점수표에서 오늘 딱 한 칸만 내려와 보세요.",
@@ -443,7 +428,7 @@ const TYPES = {
   delay: {
     name: "미루기형",
     badge: "⏳ 실패 회피형 완벽주의",
-    color: "#c97a2b",
+    color: "#e39e54",
     sub: "못 해낼까 봐 두려워서 출발선 앞에서 멈춰 선 상태",
     desc: "게을러서 미루는 게 아니에요! ‘기왕 할 거면 제대로 해야지’ 하는 마음이 너무 커서 오히려 시작 버튼이 무거워진 타입이에요.",
     rx: "완벽한 초안은 존재하지 않아요. ‘망한 초안’이라도 하나 써 놓아야 내일의 내가 고칠 수 있어요.",
@@ -455,7 +440,7 @@ const TYPES = {
   blame: {
     name: "자책형",
     badge: "🌧️ 자기비판 · 반추형",
-    color: "#d15b47",
+    color: "#e87c69",
     sub: "작은 실수를 빌미로 마음속 법정을 여는 상태",
     desc: "잘한 일은 당연하게 넘기고, 부족했던 한 장면만 줌인해서 밤새도록 복기해요. 가장 친한 친구에겐 절대 안 할 말을 나에게만 하고 있어요.",
     rx: "자책은 나를 성장시키지 않고 지치게만 해요. 내 안의 목소리가 너무 날카로울 땐 ‘가장 아끼는 친구에게 해줄 말’로 바꿔 보세요.",
@@ -470,7 +455,7 @@ const TYPES = {
 const STABLE = {
   name: "유연 · 자기친절 상태",
   badge: "🕊️ 안정 · 자기친절 양호",
-  color: "#2e7a62",
+  color: "#58b395",
   sub: "지금은 스스로를 몰아세우는 신호가 거의 없어요",
   desc: "과도한 완벽주의나 자기비판 신호가 거의 나타나지 않았어요! 지금의 건강한 기준을 잘 유지하고 계십니다.",
   rx: "지금의 기준은 건강해요. 잘한 일을 당연하게 넘기지 말고, 하루 한 번은 스스로에게 ‘수고했다’고 말해 주세요.",
@@ -588,7 +573,7 @@ function showResult() {
   $("r-strict-sub").textContent = t.sub;
 
   const labels = { director: "감독관형", eyes: "눈치형", delay: "미루기형", blame: "자책형" };
-  const colors = { director: "#7a5482", eyes: "#2f7596", delay: "#c97a2b", blame: "#d15b47" };
+  const colors = { director: "#b58cc0", eyes: "#6ab0d1", delay: "#e39e54", blame: "#e87c69" };
   const axes = $("r-axes");
   axes.innerHTML = "";
   order.forEach(k => {

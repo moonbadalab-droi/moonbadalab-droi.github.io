@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2호 내 마음 배터리 테스트 · 마음경계 연구소</title>
 <meta name="description" content="쉬어도 왜 이렇게 지칠까? 12문항 2분이면 내 배터리가 닳는 방식과 오늘 당장 해 볼 5분 회복 루틴을 알려 드려요.">
-<meta name="theme-color" content="#f3ebe0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151210">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <meta property="og:type" content="website">
@@ -31,37 +32,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
 
 <style>
+  /* 다크 모드를 기본값으로 고정 — 기기·브라우저의 라이트/다크 설정과 무관하게 항상 다크로 표시 */
   :root {
-    --bg: #f3ebe0;
-    --surface: #ffffff;
-    --surface-2: #efe4d2;
-    --ink: #2b2420;
-    --muted: #76685f;
-    --sage: #2e7a62;
-    --sage-soft: #e4f2ec;
-    --terra: #d15b47;
-    --terra-soft: #fbeae6;
-    --blue: #2f7596;
-    --amber: #c97a2b;
-    --line: #e4dacb;
-    --shadow: 0 8px 24px rgba(43, 36, 32, 0.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #151210;
-      --surface: #25201c;
-      --surface-2: #2d2723;
-      --ink: #f4ede6;
-      --muted: #b0a298;
-      --sage: #58b395;
-      --sage-soft: #1f332c;
-      --terra: #e87c69;
-      --terra-soft: #38231f;
-      --blue: #6ab0d1;
-      --amber: #e39e54;
-      --line: #3a322d;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+    color-scheme: dark;
+    --bg: #151210;
+    --surface: #25201c;
+    --surface-2: #2d2723;
+    --ink: #f4ede6;
+    --muted: #b0a298;
+    --sage: #58b395;
+    --sage-soft: #1f332c;
+    --terra: #e87c69;
+    --terra-soft: #38231f;
+    --blue: #6ab0d1;
+    --amber: #e39e54;
+    --line: #3a322d;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -425,7 +411,7 @@ const TYPES = {
   low: {
     name: "저전력형",
     badge: "🔋 정서적 소진 신호",
-    color: "#2f7596",
+    color: "#6ab0d1",
     batPct: "26%",
     batSub: "겉으론 멀쩡히 굴러가지만 속엔 에너지 바닥",
     desc: "해야 할 일은 어떻게든 해내지만, 집에 돌아오면 씻고 밥 먹는 기본 에너지마저 뚝 끊기는 상태예요.",
@@ -438,7 +424,7 @@ const TYPES = {
   heat: {
     name: "과열형",
     badge: "🔥 휴식 실패 · 과각성 신호",
-    color: "#d15b47",
+    color: "#e87c69",
     batPct: "38%",
     batSub: "충전기 꽂고도 열이 식지 않아 충전이 안 되는 상태",
     desc: "몸은 누워 있는데 머릿속 알람이 계속 울려요. 쉬면서도 ‘뒤처지면 어쩌지’ 하는 생각이 회복을 가로막고 있어요.",
@@ -451,7 +437,7 @@ const TYPES = {
   leak: {
     name: "누전형",
     badge: "⚡ 관계 감정소모 신호",
-    color: "#c97a2b",
+    color: "#e39e54",
     batPct: "31%",
     batSub: "내 일보다 남의 기분 챙기느라 배터리가 줄줄 새는 상태",
     desc: "실제 업무량보다 사람 눈치, 거절 못 한 부탁, 분위기 수습에 에너지가 다 빠져나가고 있어요. 사람 사이에서 유독 지치는 타입이에요.",
@@ -464,7 +450,7 @@ const TYPES = {
   numb: {
     name: "무감각형",
     badge: "🧊 냉소 · 감정 차단 신호",
-    color: "#2e7a62",
+    color: "#58b395",
     batPct: "19%",
     batSub: "더 상처받지 않으려고 마음 스위치를 아예 내려 버린 상태",
     desc: "짜증도, 기대도 예전만큼 안 올라와요. 게으른 게 아니라 마음이 너무 지쳐서 스스로 보호막을 쳐 버린 거예요.",
@@ -480,7 +466,7 @@ const TYPES = {
 const STABLE = {
   name: "완충 · 안정 상태",
   badge: "🔋 안정 · 충전 양호",
-  color: "#2e7a62",
+  color: "#58b395",
   batPct: "92%",
   batSub: "지금은 에너지가 안정적으로 유지되고 있어요",
   desc: "지금은 번아웃 신호가 거의 보이지 않아요! 에너지가 안정적으로 유지되고 있습니다.",
@@ -598,7 +584,7 @@ function showResult() {
   batFill.style.background = t.color;
 
   const labels = { low: "저전력형", heat: "과열형", leak: "누전형", numb: "무감각형" };
-  const colors = { low: "#2f7596", heat: "#d15b47", leak: "#c97a2b", numb: "#2e7a62" };
+  const colors = { low: "#6ab0d1", heat: "#e87c69", leak: "#e39e54", numb: "#58b395" };
   const axes = $("r-axes");
   axes.innerHTML = "";
   order.forEach(k => {

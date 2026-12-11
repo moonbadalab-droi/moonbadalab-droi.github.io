@@ -37,7 +37,7 @@ public-tests/
 
 ## 이미 반영된 공개 웹 사항
 
-- Pretendard · Hahmlet 웹폰트 CDN, 모바일 반응형 viewport, 다크 모드 지원
+- Pretendard · Hahmlet 웹폰트 CDN, 모바일 반응형 viewport, **다크 모드 기본 적용** — `:root` 에 다크 변수를 두고 `prefers-color-scheme` 분기를 없애 기기의 라이트/다크 설정과 무관하게 항상 다크로 표시 (`<meta name="color-scheme" content="dark">`)
 - 페이지별 `og:title` · `og:description` · `twitter:card` (공유 시 제목·설명 카드 표시)
 - 미니앱 전용 `prompt:` 링크 제거 → "크몽 · 스마트스토어에서 보기 (링크 연결 예정)" 안내로 교체
 - 모든 테스트 페이지 상단 · 하단에 `← 마음경계 연구소 전체 테스트 보기` 링크
@@ -47,7 +47,7 @@ public-tests/
 - 첫 소개 화면·허브 카드에서 4유형 이름을 미리 노출하지 않고, 대신 스포일러 없는 한 줄 소개(예: "지금 내 경계선 패턴과 거절 연습법 찾기")만 보여 줍니다 (결과 화면에서는 그대로 표시)
 - "무료" 표기를 허브 히어로 칩·title·description·og/twitter 메타에서 제거 ("로그인 없음"은 유지)
 - 문항 선택 시 선택지에 테두리·배경·✓ 선택 표시(`.selected`, `aria-pressed="true"`)를 보여 준 뒤 약 220ms 뒤 다음 문항으로 넘어가고, 이전 문항으로 돌아오면 고른 답이 선택 표시된 채로 나옵니다 (연타 중복 방지 포함)
-- 수달 프로필은 `border-radius: 50%` + 크림색 배경(`#f4ece0`)의 동그란 원형이고, 테두리 선(border/ring)은 넣지 않습니다 — `assets/otter.png` 는 배경이 투명한 수달 그림이고 원형은 CSS가 그립니다
+- 수달 프로필은 `border-radius: 50%` + 크림색 배경(`#efe4d2`)의 동그란 원형이고, 테두리 선(border/ring)은 넣지 않습니다 — `assets/otter.png` 는 배경이 투명한 수달 그림이고 원형은 CSS가 그립니다. 다크 모드에서도 크림색 원은 그대로 두어 수달 그림이 배경에 묻히지 않습니다
 
 ## 검사 결과
 
