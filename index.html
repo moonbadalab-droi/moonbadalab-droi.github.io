@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마음경계 연구소 · 무료 심리테스트 3종 (관계 경계선 · 마음 배터리 · 완벽주의)</title>
+<meta name="description" content="관계에서 유독 지치는 이유, 쉬어도 풀리지 않는 피로, 나를 몰아세우는 습관까지. 상담심리 이론을 일상 언어로 풀어낸 무료 자가진단 3종. 로그인 없이 약 2분이면 끝나요.">
+<meta name="theme-color" content="#fbf8f3">
+<meta name="author" content="마음경계 연구소 · 문바다">
+
+<!-- Open Graph (카카오톡 · 인스타그램 · 스레드 · X 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음경계 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마음경계 연구소 · 무료 심리테스트 3종">
+<meta property="og:description" content="관계 경계선 · 마음 배터리 · 완벽주의. 질문 몇 개로 내 마음의 지도 한 장을 그려 드려요. 로그인 없이 약 2분.">
+<!-- 배포 후에는 아래 og:image 를 https://내주소/assets/og-image.png 처럼 절대 주소로 바꿔 주세요 -->
+<meta property="og:image" content="https://moonbadalab-droi.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마음경계 연구소 무료 심리테스트 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="마음경계 연구소 · 무료 심리테스트 3종">
+<meta name="twitter:description" content="관계 경계선 · 마음 배터리 · 완벽주의. 로그인 없이 약 2분이면 끝나는 마음 자가진단.">
+<meta name="twitter:image" content="https://moonbadalab-droi.github.io/assets/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f4ece0;
+    --ink: #2b2420;
+    --muted: #76685f;
+    --sage: #2e7a62;
+    --sage-soft: #e4f2ec;
+    --terra: #c96a56;
+    --line: #e4dacb;
+    --shadow: 0 10px 30px rgba(43, 36, 32, 0.07);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171412;
+      --surface: #221e1b;
+      --surface-2: #2d2723;
+      --ink: #f4ede6;
+      --muted: #b0a298;
+      --sage: #58b395;
+      --sage-soft: #1f332c;
+      --terra: #e0826d;
+      --line: #3a322d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .serif {
+    font-family: 'Hahmlet', 'Pretendard', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 2px 4px;
+  }
+
+  .brandmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 0 3px var(--sage-soft);
+  }
+
+  /* hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 26px 22px 24px;
+    text-align: center;
+    background-image: radial-gradient(120% 90% at 50% -20%, var(--surface-2), transparent 62%);
+  }
+
+  .hero-otter {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 14px;
+    background: #fbf8f3;
+    box-shadow: 0 8px 22px rgba(43, 36, 32, 0.1);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sage);
+    background: var(--sage-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 27px;
+    line-height: 1.38;
+    font-weight: 700;
+  }
+
+  .lead {
+    margin: 0 auto;
+    max-width: 430px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  /* section title */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 4px 0;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .section-head span {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* test cards */
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .test-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--c);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+
+  .test-card:active { transform: scale(0.988); }
+
+  @media (hover: hover) {
+    .test-card:hover { transform: translateY(-2px); border-color: var(--c); }
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .num {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: var(--c-soft);
+    color: var(--c);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+  }
+
+  .card-title-wrap { min-width: 0; }
+
+  .card-no {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--c);
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .hook {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+
+  .type-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 3px 8px;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+
+  .meta {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .go {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--c);
+    white-space: nowrap;
+  }
+
+  .recent {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+
+  .recent[hidden] { display: none !important; }
+
+  /* generic card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .about {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .about img {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #fbf8f3;
+  }
+
+  .about p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  .about strong { color: var(--ink); }
+
+  .credits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .credit {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+
+  .wb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0 16px;
+  }
+
+  .wb-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border-radius: 13px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .wb-item b { font-weight: 700; }
+
+  .soon {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--terra);
+    background: rgba(201, 106, 86, 0.12);
+    border-radius: 999px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  .btn-soon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: var(--surface-2);
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+    cursor: default;
+  }
+
+  footer {
+    text-align: center;
+    padding: 10px 8px 0;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+
+  footer .foot-brand {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  @media (min-width: 620px) {
+    h1 { font-size: 31px; }
+    .test-list { gap: 14px; }
+    .hero { padding: 34px 30px 30px; }
+    .hero-otter { width: 136px; height: 136px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="brandmark"><span class="dot"></span> 마음경계 연구소</span>
+    <span>저자 문바다</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <img class="hero-otter" src="assets/otter.png" alt="마음경계 연구소 수달 소장님" width="124" height="124">
+    <span class="eyebrow">상담심리 기반 · 약 2분</span>
+    <h1 class="serif">요즘 내 마음은<br>어디서 새고 있을까?</h1>
+    <p class="lead">
+      관계에서 유독 지치는 이유부터, 쉬어도 풀리지 않는 피로, 나를 몰아세우는 습관까지.
+      질문 몇 개로 내 마음의 지도 한 장을 그려 드려요.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">무료</span>
+      <span class="chip">로그인 없음</span>
+      <span class="chip">결과는 내 브라우저에만</span>
+    </div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="serif">지금 마음에 가까운 테스트</h2>
+    <span>3종 · 각 2분</span>
+  </div>
+
+  <!-- 1호 -->
+  <div class="test-list">
+    <a class="test-card" href="boundary.html" style="--c:#c96a56; --c-soft:rgba(201,106,86,0.12)">
+      <div class="card-top">
+        <span class="num">🫧</span>
+        <div class="card-title-wrap">
+          <div class="card-no">1호 테스트</div>
+          <h3 class="card-title serif">관계 경계선 유형 테스트</h3>
+        </div>
+      </div>
+      <span class="recent" data-recent="boundary" hidden></span>
+      <p class="hook">
+        좋은 사람이고 싶은 마음과 나를 지키고 싶은 마음 사이에서 자꾸 에너지가 샌다면.
+        내 경계선 패턴과 오늘 바로 써먹을 한 마디를 찾아 드려요.
+      </p>
+      <div class="types">
+        <span class="type-tag">스펀지형</span>
+        <span class="type-tag">투명벽형</span>
+        <span class="type-tag">철벽형</span>
+        <span class="type-tag">롤러코스터형</span>
+      </div>
+      <div class="card-foot">
+        <span class="meta">8문항 · 약 2분 · 4유형</span>
+        <span class="go">내 경계선 확인하기 →</span>
+      </div>
+    </a>
+
+    <!-- 2호 -->
+    <a class="test-card" href="burnout.html" style="--c:#2f7596; --c-soft:rgba(47,117,150,0.12)">
+      <div class="card-top">
+        <span class="num">🔋</span>
+        <div class="card-title-wrap">
+          <div class="card-no">2호 테스트</div>
+          <h3 class="card-title serif">내 마음 배터리 테스트</h3>
+        </div>
+      </div>
+      <span class="recent" data-recent="burnout" hidden></span>
+      <p class="hook">
+        주말 내내 쉬었는데도 월요일이 무섭고, 사소한 일에도 에너지가 바닥난다면.
+        내 배터리가 어떤 방식으로 닳고 있는지 확인해 보세요.
+      </p>
+      <div class="types">
+        <span class="type-tag">저전력형</span>
+        <span class="type-tag">과열형</span>
+        <span class="type-tag">누전형</span>
+        <span class="type-tag">무감각형</span>
+      </div>
+      <div class="card-foot">
+        <span class="meta">12문항 · 약 2분 · 4유형</span>
+        <span class="go">내 배터리 점검하기 →</span>
+      </div>
+    </a>
+
+    <!-- 3호 -->
+    <a class="test-card" href="perfectionism.html" style="--c:#7a5482; --c-soft:rgba(122,84,130,0.12)">
+      <div class="card-top">
+        <span class="num">🪞</span>
+        <div class="card-title-wrap">
+          <div class="card-no">3호 테스트</div>
+          <h3 class="card-title serif">완벽주의 · 자기비판 테스트</h3>
+        </div>
+      </div>
+      <span class="recent" data-recent="perfectionism" hidden></span>
+      <p class="hook">
+        남들에겐 "괜찮아"라고 말해 주면서, 유독 나에게만 잔인한 잣대를 들이대고 있다면.
+        내 안의 감독관이 얼마나 엄격한지 확인해 보세요.
+      </p>
+      <div class="types">
+        <span class="type-tag">감독관형</span>
+        <span class="type-tag">눈치형</span>
+        <span class="type-tag">미루기형</span>
+        <span class="type-tag">자책형</span>
+      </div>
+      <div class="card-foot">
+        <span class="meta">12문항 · 약 2분 · 4유형</span>
+        <span class="go">내 감독관 확인하기 →</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- 수달 소장님 소개 -->
+  <section class="card">
+    <h2 class="serif">🦦 수달 소장님 소개</h2>
+    <div class="about">
+      <img src="assets/otter.png" alt="수달 소장님" width="68" height="68">
+      <div>
+        <p>
+          물 위에서 손을 잡되 자기 자리는 지키는 수달처럼, <strong>따뜻한 경계선</strong>을 함께 그려 보는 사람이 되고 싶어요.
+          상담 현장에서 만난 이야기들을 2030의 일상 언어로 옮겨, 혼자서도 내 마음을 읽을 수 있는 질문들을 만들고 있어요.
+        </p>
+        <div class="credits">
+          <span class="credit">상담심리 석사</span>
+          <span class="credit">전문상담교사</span>
+          <span class="credit">청소년상담사</span>
+          <span class="credit">임상심리사 2급</span>
+          <span class="credit">커뮤니케이션디자인</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 워크북 안내 자리 -->
+  <section class="card">
+    <h2 class="serif">📘 테스트 다음에, 조금 더 천천히</h2>
+    <p class="lead" style="margin:0;font-size:13.5px;max-width:none;text-align:left;">
+      결과 화면에서 안내하는 워크북은 테스트에서 끝내지 않고 하루씩 연습해 볼 수 있도록 만든 PDF예요.
+      지금 크몽 · 스마트스토어 입점을 준비하고 있어요.
+    </p>
+    <div class="wb-list">
+      <div class="wb-item"><span><b>관계에서 덜 지치는 4주 바운더리 워크북</b><br>거절 스크립트 20선 · 감정 분리 연습</span><span class="soon">준비 중</span></div>
+      <div class="wb-item"><span><b>2주 번아웃 리셋 워크북</b><br>방전 유형별 회복 루틴 · 에너지 기록</span><span class="soon">준비 중</span></div>
+      <div class="wb-item"><span><b>14일 완벽주의 내려놓기 노트</b><br>자기자비 연습 · 기준 조율 체크</span><span class="soon">준비 중</span></div>
+    </div>
+    <span class="btn-soon" aria-disabled="true">🛍️ 크몽 · 스마트스토어에서 보기 (링크 연결 예정)</span>
+  </section>
+
+  <footer>
+    <p style="margin:0 0 6px;">
+      본 테스트는 자기 이해를 돕는 자가진단이며, 의학적 진단이나 치료를 대신하지 않아요.<br>
+      결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
+    </p>
+    <span class="foot-brand">마음경계 연구소 · 문바다</span>
+  </footer>
+
+</div>
+
+<script>
+  // 각 테스트 페이지가 저장해 둔 "최근 결과"를 카드에 표시 (localStorage 사용 불가 시 조용히 건너뜀)
+  (function () {
+    var map = {
+      boundary: "mgb_result_boundary",
+      burnout: "mgb_result_burnout",
+      perfectionism: "mgb_result_perfectionism"
+    };
+    Object.keys(map).forEach(function (page) {
+      var el = document.querySelector('[data-recent="' + page + '"]');
+      if (!el) return;
+      try {
+        var raw = localStorage.getItem(map[page]);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (!data || !data.name) return;
+        el.textContent = "최근 결과 · " + data.name;
+        el.hidden = false;
+      } catch (e) { /* 저장소를 쓸 수 없는 환경이면 표시하지 않음 */ }
+    });
+  })();
+</script>
+</body>
+</html>

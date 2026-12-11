@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1호 관계 경계선 유형 테스트 · 마음경계 연구소</title>
+<meta name="description" content="나는 왜 관계에서 유독 빨리 지칠까? 8문항 2분이면 내 경계선 패턴(스펀지형·투명벽형·철벽형·롤러코스터형)과 오늘 바로 써먹을 한 마디까지 확인할 수 있어요.">
+<meta name="theme-color" content="#fbf8f3">
+<meta name="author" content="마음경계 연구소 · 문바다">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음경계 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1호 · 관계 경계선 유형 테스트 | 마음경계 연구소">
+<meta property="og:description" content="나는 왜 관계에서 유독 빨리 지칠까? 8문항 2분이면 내 경계선 패턴과 오늘 써먹을 한 마디를 알려 드려요.">
+<!-- 배포 후에는 아래 og:image 를 https://내주소/assets/og-image.png 처럼 절대 주소로 바꿔 주세요 -->
+<meta property="og:image" content="https://moonbadalab-droi.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마음경계 연구소 관계 경계선 유형 테스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1호 · 관계 경계선 유형 테스트 | 마음경계 연구소">
+<meta name="twitter:description" content="나는 왜 관계에서 유독 빨리 지칠까? 8문항 2분이면 내 경계선 패턴과 오늘 써먹을 한 마디를 알려 드려요.">
+<meta name="twitter:image" content="https://moonbadalab-droi.github.io/assets/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f4efe6;
+    --border: rgba(65, 52, 42, 0.12);
+    --text: #27211d;
+    --text-dim: #756860;
+    --accent: #c96a56;
+    --accent-soft: rgba(201, 106, 86, 0.12);
+    --sage: #4a7c6b;
+    --sage-soft: rgba(74, 124, 107, 0.12);
+    --shadow: 0 10px 30px rgba(42, 30, 22, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171418;
+      --surface: #221e24;
+      --surface-2: #2b262e;
+      --border: rgba(255, 240, 230, 0.1);
+      --text: #f5efe9;
+      --text-dim: #a99da3;
+      --accent: #e0826d;
+      --accent-soft: rgba(224, 130, 109, 0.16);
+      --sage: #73ad99;
+      --sage-soft: rgba(115, 173, 153, 0.15);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100%;
+  }
+
+  body {
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 상단 전체 테스트 링크 */
+  .top-nav {
+    padding: 0 2px;
+  }
+
+  .top-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 5px 9px 5px 2px;
+    border-radius: 8px;
+  }
+
+  .top-nav a:active { color: var(--accent); }
+
+  @media (hover: hover) {
+    .top-nav a:hover { color: var(--accent); }
+  }
+
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 2px 2px;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 24px 20px;
+  }
+
+  .serif {
+    font-family: 'Hahmlet', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  .lead {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-dim);
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .meta-box {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+  }
+
+  .meta-box strong {
+    display: block;
+    font-size: 13.5px;
+    margin-bottom: 2px;
+  }
+
+  .meta-box span {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .btn {
+    appearance: none;
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-soft {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-sage {
+    background: var(--sage);
+    color: #ffffff;
+  }
+
+  /* Quiz */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.28s ease;
+  }
+
+  .progress-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dim);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .q-title {
+    font-size: 18.5px;
+    line-height: 1.5;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s, background 0.15s;
+  }
+
+  .choice-btn:active {
+    transform: scale(0.985);
+    border-color: var(--accent);
+  }
+
+  /* Result */
+  .result-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .type-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 22px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+  }
+
+  .type-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .type-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .type-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .section-block {
+    margin-top: 18px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .insight-box {
+    background: var(--surface-2);
+    border-radius: 16px;
+    padding: 14px 15px;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .script-box {
+    background: var(--sage-soft);
+    border: 1px solid rgba(74, 124, 107, 0.22);
+    border-radius: 16px;
+    padding: 14px 15px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 82px 1fr 34px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .bar-track {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
+  /* Workbook Upsell / 판매처 안내 */
+  .upsell-card {
+    background: linear-gradient(135deg, var(--surface), var(--surface-2));
+    border: 1.5px solid var(--accent);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .upsell-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .upsell-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .upsell-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+
+  .btn-soon {
+    cursor: default;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .all-types {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .mini-type-card {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+
+  .mini-type-card.active {
+    border-color: var(--accent);
+  }
+
+  /* 페이지 하단 */
+  .page-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+    padding: 6px 6px 0;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 11px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .back-link:active { border-color: var(--accent); }
+
+  .foot-note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--text-dim);
+    word-break: keep-all;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <a href="index.html">← 마음경계 연구소 전체 테스트 보기</a>
+  </nav>
+
+  <div class="brand-bar">
+    <span class="brand-pill"><span class="dot"></span> 마음경계 연구소 · 1호 테스트</span>
+    <span>저자 문바다</span>
+  </div>
+
+  <!-- Intro -->
+  <section class="card" id="screen-intro">
+    <span class="eyebrow">2분 관계 피로도 진단 · 8문항</span>
+    <h1 class="serif">나는 왜 관계에서<br>유독 빨리 지칠까?</h1>
+    <p class="lead">
+      좋은 사람이고 싶은 마음과 나를 지키고 싶은 마음 사이에서 자꾸 에너지가 새고 있다면,
+      내 마음의 <strong>경계선(바운더리) 패턴</strong>을 먼저 알아야 해요.
+    </p>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>8문항</strong><span>약 2분 소요</span></div>
+      <div class="meta-box"><strong>4가지 유형</strong><span>임상·상담 기반</span></div>
+      <div class="meta-box"><strong>맞춤 처방</strong><span>거절·대화 멘트</span></div>
+    </div>
+    <button class="btn btn-primary" id="btn-start" type="button">내 경계선 유형 확인하기 →</button>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card hidden" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+      <div class="progress-num" id="prog-num">1 / 8</div>
+    </div>
+    <h2 class="q-title serif" id="q-text"></h2>
+    <div class="choices" id="q-choices"></div>
+  </section>
+
+  <!-- Result -->
+  <section class="card hidden" id="screen-result">
+    <div class="result-hero">
+      <div class="type-icon" id="res-icon">🫧</div>
+      <div class="type-tag" id="res-tag"></div>
+      <h2 class="type-name serif" id="res-name"></h2>
+      <p class="type-sub" id="res-sub"></p>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">📊 내 경계선 성향 분포</div>
+      <div class="bars" id="res-bars"></div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">🧠 왜 자꾸 지칠까요?</div>
+      <div class="insight-box" id="res-why"></div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">💬 오늘 바로 써먹는 한 마디</div>
+      <div class="script-box" id="res-script"></div>
+    </div>
+
+    <div class="row-2">
+      <button class="btn btn-soft" id="btn-retry" type="button">🔄 다시 하기</button>
+      <button class="btn btn-soft" id="btn-toggle-all" type="button">👀 4가지 유형 다 보기</button>
+    </div>
+
+    <div class="all-types hidden" id="all-types-list"></div>
+  </section>
+
+  <!-- 판매처 안내 카드 -->
+  <section class="upsell-card hidden" id="screen-upsell">
+    <div class="upsell-badge">📘 워크북 · 크몽 · 스마트스토어 준비 중</div>
+    <h3 class="upsell-title serif">관계에서 덜 지치는 4주 바운더리 워크북</h3>
+    <p class="upsell-desc">
+      유형별 감정 분리 연습과 상황별 거절 스크립트 20선을 담은 PDF 워크북이에요.
+      지금 출시를 준비하고 있어서, 열리면 이 자리에서 바로 안내드릴게요.
+    </p>
+    <span class="btn btn-sage btn-soon" aria-disabled="true">🛍️ 크몽 · 스마트스토어에서 보기 (링크 연결 예정)</span>
+  </section>
+
+  <footer class="page-foot">
+    <a class="back-link" href="index.html">← 마음경계 연구소 전체 테스트 보기 (index.html)</a>
+    <p class="foot-note">
+      본 테스트는 자기 이해를 돕는 자가진단이며, 의학적 진단이나 치료를 대신하지 않아요.<br>
+      결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
+    </p>
+  </footer>
+</div>
+
+<script>
+  const TYPES = {
+    sponge: {
+      icon: "🧽",
+      name: "스펀지형 (과잉공감)",
+      tag: "감정 흡수력 200% · 같이 무너지는 타입",
+      sub: "상대의 한숨이나 말투 변화만 느껴도 내 하루 기분까지 통째로 빨려 들어가요.",
+      why: "타인의 감정을 내 책임처럼 받아들이는 경향이 커요. 상대가 기분이 안 좋으면 '내가 뭘 잘못했나?' 혹은 '내가 풀어줘야 해'라는 무의식이 먼저 작동해서 관계 뒤 피로감이 크게 몰려와요.",
+      script: "\"지금 많이 속상하구나. 네가 힘들어하는 건 이해하는데, 이 부분은 나도 조금 정리할 시간이 필요해.\""
+    },
+    clearwall: {
+      icon: "🫥",
+      name: "투명벽형 (눈치·희생)",
+      tag: "거절 알레르기 · 내 선을 계속 뒤로 미루는 타입",
+      sub: "속으로는 싫고 버거운데, 분위기 깨질까 봐 웃으면서 '응 괜찮아'가 먼저 나와요.",
+      why: "갈등이나 거절 뒤에 오는 어색함과 '이기적인 사람으로 보일까 봐' 하는 불안이 커요. 내 한계를 말하지 못하고 참다가 어느 날 한꺼번에 관계가 버거워져요.",
+      script: "\"이번 주에는 내 일정이 이미 꽉 차서 어렵고, 다음 주 수요일 이후면 가능할 것 같아!\""
+    },
+    ironwall: {
+      icon: "🧱",
+      name: "철벽형 (방어적 회피)",
+      tag: "선 긋기 마스터 · 상처받기 전에 셔터 내리는 타입",
+      sub: "적당한 거리가 유지될 땐 편안한데, 상대가 너무 깊이 들어오려 하면 숨이 막혀요.",
+      why: "과거에 감정적으로 소진됐던 경험 때문에, 다치기 전에 미리 거리를 두는 게 안전한 전략이 되었어요. 독립적이지만 정작 가까워지고 싶을 때도 혼자 끙끙 앓기 쉬워요.",
+      script: "\"화난 건 아니고, 혼자 정리할 시간이 조금 필요해서 그래. 생각 정리되면 저녁에 다시 이야기하자.\""
+    },
+    coaster: {
+      icon: "🎢",
+      name: "롤러코스터형 (불안·밀착)",
+      tag: "온도 민감형 · 답장 하나에 하루가 흔들리는 타입",
+      sub: "상대가 다정할 땐 세상이 다 따뜻하다가도, 답장이 늦어지면 불안해서 아무것도 손에 안 잡혀요.",
+      why: "관계의 안정감을 내 안이 아니라 '상대의 즉각적인 반응'에서 확인하려는 마음이 커요. 상대의 작은 거리감도 거절의 신호처럼 크게 느껴져 감정 소모가 커져요.",
+      script: "\"방금 답장이 늦어서 잠깐 신경 쓰였는데, 바쁜 거지? 나는 이럴 때 미리 한 마디만 해 주면 마음이 훨씬 편해.\""
+    }
+  };
+
+  const QUESTIONS = [
+    {
+      q: "연인이나 가까운 친구가 이유 없이 말수가 줄고 표정이 어두울 때, 내 머릿속 첫 생각은?",
+      opts: [
+        { t: "혹시 나 때문에 기분 상했나? 내 행동부터 되짚어 본다", k: "sponge" },
+        { t: "분위기 풀려고 괜히 농담하거나 비위를 맞춘다", k: "clearwall" },
+        { t: "묻기 부담스러워서 일단 조용히 거리를 두고 지켜본다", k: "ironwall" },
+        { t: "왜 저러지? 혹시 마음 식었나 불안해서 계속 신경 쓰인다", k: "coaster" }
+      ]
+    },
+    {
+      q: "이미 피곤한데 갑작스러운 만남이나 부탁 연락이 왔을 때 나는?",
+      opts: [
+        { t: "상대가 얼마나 간절할지 생각하다가 결국 나간다", k: "sponge" },
+        { t: "거절하면 서운해할까 봐 '응 괜찮아' 하고 약속을 잡는다", k: "clearwall" },
+        { t: "핑계라도 대고 무조건 내 시간부터 확보한다", k: "ironwall" },
+        { t: "안 나가면 둘 사이가 멀어질 것 같아 억지로 나간다", k: "coaster" }
+      ]
+    },
+    {
+      q: "연애할 때 내가 가장 많이 소진되는 순간은?",
+      opts: [
+        { t: "상대의 우울감이나 회사 스트레스를 내가 다 떠안고 있을 때", k: "sponge" },
+        { t: "내가 원하는 걸 말 못 하고 상대 스케줄·취향에만 맞출 때", k: "clearwall" },
+        { t: "상대가 내 개인 공간이나 감정까지 자꾸 파고들려 할 때", k: "ironwall" },
+        { t: "연락 빈도나 말투 온도가 어제와 조금만 달라졌을 때", k: "coaster" }
+      ]
+    },
+    {
+      q: "싸우거나 서운한 일이 생겼을 때 나의 기본 반응은?",
+      opts: [
+        { t: "상대 입장도 이해가 가서 내가 미안하다고 먼저 말하게 된다", k: "sponge" },
+        { t: "속으론 서운한데 싸우기 싫어서 '별일 아니야' 하고 넘긴다", k: "clearwall" },
+        { t: "감정이 격해지면 입을 닫고 혼자 동굴로 들어간다", k: "ironwall" },
+        { t: "지금 당장 풀고 싶어서 장문 카톡이나 통화를 계속 시도한다", k: "coaster" }
+      ]
+    },
+    {
+      q: "상대가 내게 고민을 털어놓을 때 나는 보통?",
+      opts: [
+        { t: "내 일처럼 같이 분노하고 슬퍼하다가 밤에 기진맥진한다", k: "sponge" },
+        { t: "내가 해결해 줘야 할 것 같아 무리해서라도 도와주려 한다", k: "clearwall" },
+        { t: "공감보다는 조용히 들어주되 내 선을 넘지 않게 조절한다", k: "ironwall" },
+        { t: "나한테 의지해 주는 건 좋지만 반응이 식을까 봐 눈치를 본다", k: "coaster" }
+      ]
+    },
+    {
+      q: "주변에서 나에게 가장 자주 해 주는 말은?",
+      opts: [
+        { t: "\"너는 남 걱정을 왜 이렇게까지 해?\"", k: "sponge" },
+        { t: "\"너는 싫다는 소리를 한 번도 안 하네\"", k: "clearwall" },
+        { t: "\"너는 진짜 속을 알 수가 없어\"", k: "ironwall" },
+        { t: "\"너는 사랑에 너무 올인하는 스타일이야\"", k: "coaster" }
+      ]
+    },
+    {
+      q: "친밀한 관계에서 내가 가장 지키고 싶은 선은?",
+      opts: [
+        { t: "상대의 감정 쓰레기통이 되지 않는 것", k: "sponge" },
+        { t: "원치 않는 부탁에 '아니오'라고 말할 자유", k: "clearwall" },
+        { t: "아무에게도 간섭받지 않는 온전한 혼자만의 시간", k: "ironwall" },
+        { t: "불안하지 않게 서로의 마음과 일상을 확인받는 안정감", k: "coaster" }
+      ]
+    },
+    {
+      q: "만약 오늘 하루가 온전히 내 마음대로 주어진다면?",
+      opts: [
+        { t: "아무의 기분도 살피지 않고 조용히 누워 있고 싶다", k: "sponge" },
+        { t: "누구 눈치도 안 보고 내가 먹고 싶은 거, 하고 싶은 것만 한다", k: "clearwall" },
+        { t: "핸드폰 방해금지 켜고 나만의 루틴에 집중한다", k: "ironwall" },
+        { t: "좋아하는 사람과 하루 종일 다정하게 붙어 있고 싶다", k: "coaster" }
+      ]
+    }
+  ];
+
+  let step = 0;
+  let scores = { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
+
+  const elIntro = document.getElementById("screen-intro");
+  const elQuiz = document.getElementById("screen-quiz");
+  const elResult = document.getElementById("screen-result");
+  const elUpsell = document.getElementById("screen-upsell");
+
+  function startQuiz() {
+    step = 0;
+    scores = { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
+    elIntro.classList.add("hidden");
+    elResult.classList.add("hidden");
+    elUpsell.classList.add("hidden");
+    elQuiz.classList.remove("hidden");
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderQuestion() {
+    const item = QUESTIONS[step];
+    document.getElementById("prog-fill").style.width = `${((step + 1) / QUESTIONS.length) * 100}%`;
+    document.getElementById("prog-num").textContent = `${step + 1} / ${QUESTIONS.length}`;
+    document.getElementById("q-text").textContent = item.q;
+
+    const wrap = document.getElementById("q-choices");
+    wrap.innerHTML = "";
+    item.opts.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.type = "button";
+      btn.textContent = opt.t;
+      btn.addEventListener("click", () => {
+        scores[opt.k] += 1;
+        step += 1;
+        if (step < QUESTIONS.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderTypeDetail(key) {
+    const t = TYPES[key];
+    document.getElementById("res-icon").textContent = t.icon;
+    document.getElementById("res-tag").textContent = t.tag;
+    document.getElementById("res-name").textContent = t.name;
+    document.getElementById("res-sub").textContent = t.sub;
+    document.getElementById("res-why").textContent = t.why;
+    document.getElementById("res-script").textContent = t.script;
+
+    document.querySelectorAll(".mini-type-card").forEach(c => {
+      c.classList.toggle("active", c.dataset.type === key);
+    });
+  }
+
+  function showResult() {
+    elQuiz.classList.add("hidden");
+    elResult.classList.remove("hidden");
+    elUpsell.classList.remove("hidden");
+
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const topKey = sorted[0][0];
+
+    // 최근 결과를 내 브라우저에만 저장 (허브 페이지에서 표시)
+    try {
+      localStorage.setItem("mgb_result_boundary", JSON.stringify({
+        name: TYPES[topKey].name,
+        at: new Date().toISOString()
+      }));
+    } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+
+    const barsWrap = document.getElementById("res-bars");
+    const labels = {
+      sponge: "스펀지형",
+      clearwall: "투명벽형",
+      ironwall: "철벽형",
+      coaster: "롤러코스터"
+    };
+    barsWrap.innerHTML = sorted.map(([k, v]) => {
+      const pct = Math.round((v / QUESTIONS.length) * 100);
+      return `<div class="bar-row">
+        <span>${labels[k]}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span style="text-align:right;font-weight:700;">${pct}%</span>
+      </div>`;
+    }).join("");
+
+    const allWrap = document.getElementById("all-types-list");
+    allWrap.innerHTML = Object.entries(TYPES).map(([k, obj]) =>
+      `<div class="mini-type-card" data-type="${k}">
+        <strong>${obj.icon} ${obj.name}</strong>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">${obj.tag}</div>
+      </div>`
+    ).join("");
+    allWrap.querySelectorAll(".mini-type-card").forEach(card => {
+      card.addEventListener("click", () => renderTypeDetail(card.dataset.type));
+    });
+
+    renderTypeDetail(topKey);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("btn-start").addEventListener("click", startQuiz);
+  document.getElementById("btn-retry").addEventListener("click", startQuiz);
+  document.getElementById("btn-toggle-all").addEventListener("click", () => {
+    document.getElementById("all-types-list").classList.toggle("hidden");
+  });
+</script>
+</body>
+</html>

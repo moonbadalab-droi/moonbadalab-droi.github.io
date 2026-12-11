@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2호 내 마음 배터리 테스트 · 마음경계 연구소</title>
+<meta name="description" content="쉬어도 왜 이렇게 지칠까? 12문항 2분이면 내 배터리가 닳는 방식(저전력형·과열형·누전형·무감각형)과 오늘 당장 해 볼 5분 회복 루틴을 알려 드려요.">
+<meta name="theme-color" content="#fbf8f3">
+<meta name="author" content="마음경계 연구소 · 문바다">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음경계 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2호 · 내 마음 배터리 테스트 | 마음경계 연구소">
+<meta property="og:description" content="분명 주말 내내 쉬었는데도 월요일이 무섭다면. 내 배터리가 닳는 방식을 2분 만에 확인해 보세요.">
+<!-- 배포 후에는 아래 og:image 를 https://내주소/assets/og-image.png 처럼 절대 주소로 바꿔 주세요 -->
+<meta property="og:image" content="https://moonbadalab-droi.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마음경계 연구소 내 마음 배터리 테스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2호 · 내 마음 배터리 테스트 | 마음경계 연구소">
+<meta name="twitter:description" content="분명 주말 내내 쉬었는데도 월요일이 무섭다면. 내 배터리가 닳는 방식을 2분 만에 확인해 보세요.">
+<meta name="twitter:image" content="https://moonbadalab-droi.github.io/assets/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f4ece0;
+    --ink: #2b2420;
+    --muted: #76685f;
+    --sage: #2e7a62;
+    --sage-soft: #e4f2ec;
+    --terra: #d15b47;
+    --terra-soft: #fbeae6;
+    --blue: #2f7596;
+    --amber: #c97a2b;
+    --line: #e4dacb;
+    --shadow: 0 8px 24px rgba(43, 36, 32, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181513;
+      --surface: #231f1c;
+      --surface-2: #2d2723;
+      --ink: #f4ede6;
+      --muted: #b0a298;
+      --sage: #58b395;
+      --sage-soft: #1f332c;
+      --terra: #e87c69;
+      --terra-soft: #38231f;
+      --blue: #6ab0d1;
+      --amber: #e39e54;
+      --line: #3a322d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 18px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 상단 전체 테스트 링크 */
+  .top-nav { margin-bottom: 10px; }
+  .top-nav a {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    text-decoration: none; padding: 5px 9px 5px 2px; border-radius: 8px;
+  }
+  .top-nav a:active { color: var(--sage); }
+  @media (hover: hover) { .top-nav a:hover { color: var(--sage); } }
+
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; color: var(--sage); font-weight: 700;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .brand span.sub { color: var(--muted); font-weight: 500; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+  }
+  .pill {
+    display: inline-block;
+    background: var(--terra-soft); color: var(--terra);
+    font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 25px; line-height: 1.35;
+    margin: 0 0 10px; font-weight: 700;
+  }
+  .lead { font-size: 14.5px; color: var(--muted); margin: 0 0 22px; }
+  .intro-note {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .meta-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .meta-box strong {
+    display: block;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .meta-box span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .btn-main {
+    width: 100%; border: 0; border-radius: 16px;
+    background: var(--sage); color: #fff;
+    font-size: 16px; font-weight: 700; padding: 15px 18px;
+    cursor: pointer; transition: transform 0.12s ease;
+  }
+  .btn-main:active { transform: scale(0.985); }
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--sage); border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .q-text {
+    font-family: 'Hahmlet', serif;
+    font-size: 19px; line-height: 1.48;
+    margin: 6px 0 20px; font-weight: 600;
+    min-height: 58px;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    width: 100%; text-align: left;
+    background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 14px 16px;
+    font-size: 14.5px; font-weight: 600; color: var(--ink);
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    outline: none;
+  }
+  @media (hover: hover) {
+    .opt-btn:hover { border-color: var(--sage); background: var(--sage-soft); }
+  }
+  .opt-btn:active { background: var(--sage-soft); border-color: var(--sage); }
+  .back-row { margin-top: 14px; text-align: center; }
+  .btn-ghost {
+    background: transparent; border: 0; color: var(--muted);
+    font-size: 13px; cursor: pointer; padding: 6px 12px;
+  }
+  /* Result */
+  .battery-box {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface-2); border-radius: 16px; padding: 14px 16px;
+    margin: 14px 0 18px;
+  }
+  .bat-shell {
+    width: 68px; height: 34px; border: 2.5px solid var(--ink);
+    border-radius: 8px; padding: 3px; position: relative; flex-shrink: 0;
+  }
+  .bat-shell::after {
+    content: ""; position: absolute; right: -7px; top: 8px;
+    width: 4px; height: 14px; background: var(--ink); border-radius: 0 3px 3px 0;
+  }
+  .bat-level { height: 100%; border-radius: 4px; }
+  .bat-info b { font-size: 18px; display: block; }
+  .bat-info span { font-size: 12.5px; color: var(--muted); }
+  .axis-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 18px; }
+  .axis-row { font-size: 13px; }
+  .axis-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+  .axis-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .axis-fill { height: 100%; border-radius: 999px; }
+  .rx-box {
+    background: var(--sage-soft); border-left: 4px solid var(--sage);
+    border-radius: 12px; padding: 14px 15px; margin-bottom: 16px;
+    font-size: 14px;
+  }
+  .rx-box b { display: block; color: var(--sage); margin-bottom: 4px; font-size: 13px; }
+  .routine-list { margin: 0 0 18px; padding-left: 18px; font-size: 14px; }
+  .routine-list li { margin-bottom: 6px; }
+
+  /* 판매처 안내 */
+  .sell-box {
+    border: 1.5px dashed var(--line);
+    background: var(--surface-2);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .sell-box .sell-badge {
+    display: inline-block;
+    font-size: 10.5px; font-weight: 700;
+    color: var(--terra); background: var(--terra-soft);
+    border-radius: 999px; padding: 3px 9px; margin-bottom: 8px;
+  }
+  .sell-box b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .sell-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .cta-link {
+    display: block; text-align: center; text-decoration: none;
+    border-radius: 14px; padding: 13px 16px; font-size: 14.5px; font-weight: 700;
+  }
+  .cta-primary { background: var(--terra); color: #fff; }
+  .cta-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .cta-soon {
+    background: var(--surface-2); color: var(--muted);
+    border: 1px dashed var(--line); cursor: default;
+  }
+  .hidden { display: none; }
+
+  /* 페이지 하단 */
+  .page-foot {
+    display: flex; flex-direction: column; gap: 10px;
+    align-items: center; text-align: center;
+    margin-top: 20px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; padding: 11px 18px;
+    box-shadow: var(--shadow);
+  }
+  .back-link:active { border-color: var(--sage); }
+  .foot-note {
+    margin: 0; font-size: 11px; line-height: 1.65;
+    color: var(--muted); word-break: keep-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <a href="index.html">← 마음경계 연구소 전체 테스트 보기</a>
+  </nav>
+
+  <div class="brand">
+    <span>🦦 마음경계 연구소 · 2호 테스트</span>
+    <span class="sub">저자 문바다</span>
+  </div>
+
+  <!-- Intro (No 4-type spoiler!) -->
+  <section id="view-intro" class="card">
+    <span class="pill">2분 자가체크 · 12문항</span>
+    <h1>내 마음 배터리는<br>지금 어떤 방식으로 닳고 있을까?</h1>
+    <p class="lead">분명 주말 내내 쉬었는데도 월요일이 무섭고, 사소한 일에도 에너지가 바닥난다면 내 방전 패턴부터 확인해 보세요.</p>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>12문항</strong><span>약 2분 소요</span></div>
+      <div class="meta-box"><strong>4가지 유형</strong><span>임상·상담 기반</span></div>
+      <div class="meta-box"><strong>맞춤 처방</strong><span>5분 회복 루틴</span></div>
+    </div>
+    <button class="btn-main" id="btn-start">내 배터리 점검 시작하기 →</button>
+  </section>
+
+  <!-- Quiz -->
+  <section id="view-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-step">문항 1 / 12</span>
+        <span id="q-pct">8%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="opt-list" id="opt-list"></div>
+    <div class="back-row">
+      <button class="btn-ghost" id="btn-prev">← 이전 문항</button>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="view-result" class="card hidden">
+    <span class="pill" id="r-badge"></span>
+    <h1 id="r-title"></h1>
+    <p class="lead" id="r-desc"></p>
+
+    <div class="battery-box">
+      <div class="bat-shell"><div class="bat-level" id="r-bat-fill"></div></div>
+      <div class="bat-info">
+        <b id="r-bat-pct"></b>
+        <span id="r-bat-sub"></span>
+      </div>
+    </div>
+
+    <div class="axis-list" id="r-axes"></div>
+
+    <div class="rx-box">
+      <b>🦦 수달 소장님의 한 줄 처방</b>
+      <span id="r-rx"></span>
+    </div>
+
+    <strong style="font-size:14px; display:block; margin-bottom:8px;">오늘 당장 5분 회복 루틴</strong>
+    <ul class="routine-list" id="r-routines"></ul>
+
+    <div class="sell-box">
+      <span class="sell-badge">준비 중</span>
+      <b>📘 「2주 번아웃 리셋 워크북」</b>
+      <p>내 방전 유형에 맞춘 2주 회복 루틴을 하루 한 장씩 따라 해 볼 수 있는 PDF 워크북이에요. 크몽 · 스마트스토어 입점을 준비하고 있어요.</p>
+    </div>
+
+    <div class="cta-stack">
+      <span class="cta-link cta-soon" aria-disabled="true">🛍️ 크몽 · 스마트스토어에서 보기 (링크 연결 예정)</span>
+      <a class="cta-link cta-secondary" href="index.html">← 마음경계 연구소 전체 테스트 보기</a>
+      <button class="btn-ghost" id="btn-retry">↻ 테스트 다시 해보기</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <a class="back-link" href="index.html">← 마음경계 연구소 전체 테스트 보기 (index.html)</a>
+    <p class="foot-note">
+      본 테스트는 자기 이해를 돕는 자가진단이며, 의학적 진단이나 치료를 대신하지 않아요.<br>
+      결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
+    </p>
+  </footer>
+</div>
+
+<script>
+// 12 balanced questions (3 per dimension, interleaved naturally)
+const QUESTIONS = [
+  { text: "퇴근 후나 주말에 좋아하던 취미·영상을 틀어도 금방 시들하고 눕기만 한다.", type: "low" },
+  { text: "아무것도 안 하고 쉬는 날이면 ‘이래도 되나’ 하는 죄책감이나 초조함이 올라온다.", type: "heat" },
+  { text: "일이나 과제보다 사람 표정 살피고 분위기 맞추는 데 기운이 훨씬 많이 빠진다.", type: "leak" },
+  { text: "예전엔 속상하거나 화났을 일에도 요즘은 그냥 무덤덤하게 “어쩔 수 없지” 하고 넘긴다.", type: "numb" },
+
+  { text: "하루를 버티고 나면 누가 작은 말만 걸어도 대답할 기력이 남지 않는다.", type: "low" },
+  { text: "잠자리에 누워도 내일 할 일이나 실수 걱정이 계속 떠올라 푹 잔 느낌이 없다.", type: "heat" },
+  { text: "도움이 필요한 순간에도 폐 끼칠까 봐 혼자 끌어안다 결국 더 지쳐 버린다.", type: "leak" },
+  { text: "내가 하는 일이나 노력이 별 의미 없게 느껴지고, 잘 해내도 성취감이 거의 없다.", type: "numb" },
+
+  { text: "씻거나 밥 챙겨 먹는 사소한 일상 루틴조차 큰 숙제처럼 무겁게 느껴진다.", type: "low" },
+  { text: "핸드폰 알림이나 메신저 배지가 떠 있으면 쉬는 중에도 마음이 놓이지 않는다.", type: "heat" },
+  { text: "싫은 부탁을 거절하지 못해 떠안고 나서, 혼자 삭이느라 밤에 더 피곤해진다.", type: "leak" },
+  { text: "내 감정이 지금 슬픈 건지 화난 건지 잘 모르겠고, 그냥 얼른 하루가 지나가기만 바란다.", type: "numb" }
+];
+
+const CHOICES = [
+  { label: "전혀 아니다", score: 1 },
+  { label: "가끔 그렇다", score: 2 },
+  { label: "자주 그렇다", score: 3 },
+  { label: "거의 매일 그렇다", score: 4 }
+];
+
+const TYPES = {
+  low: {
+    name: "저전력형",
+    badge: "🔋 정서적 소진 신호",
+    color: "#2f7596",
+    batPct: "26%",
+    batSub: "겉으론 멀쩡히 굴러가지만 속엔 에너지 바닥",
+    desc: "해야 할 일은 어떻게든 해내지만, 집에 돌아오면 씻고 밥 먹는 기본 에너지마저 뚝 끊기는 상태예요.",
+    rx: "지금 필요한 건 ‘의지력 보충’이 아니라 말 그대로 전원 끄기예요. 아무 생산성 없는 20분을 죄책감 없이 허락해 주세요.",
+    routines: [
+      "퇴근 직후 15분은 연락·집안일 미루고 어두운 방에서 눈 감고 눕기",
+      "오늘 할 일 3개 중 1개만 남기고 과감히 내일로 넘기기"
+    ]
+  },
+  heat: {
+    name: "과열형",
+    badge: "🔥 휴식 실패 · 과각성 신호",
+    color: "#d15b47",
+    batPct: "38%",
+    batSub: "충전기 꽂고도 열이 식지 않아 충전이 안 되는 상태",
+    desc: "몸은 누워 있는데 머릿속 알람이 계속 울려요. 쉬면서도 ‘뒤처지면 어쩌지’ 하는 생각이 회복을 가로막고 있어요.",
+    rx: "생각을 멈추려 애쓸수록 더 뜨거워져요. 머릿속 할 일을 종이에 꺼내 놓고 ‘내일 9시의 나’에게 위임해 버리세요.",
+    routines: [
+      "자기 전 머릿속 걱정 3줄만 메모장에 적고 덮어 버리기",
+      "타이머 10분 맞춰 두고 따뜻한 물 마시며 호흡 내쉬기"
+    ]
+  },
+  leak: {
+    name: "누전형",
+    badge: "⚡ 관계 감정소모 신호",
+    color: "#c97a2b",
+    batPct: "31%",
+    batSub: "내 일보다 남의 기분 챙기느라 배터리가 줄줄 새는 상태",
+    desc: "실제 업무량보다 사람 눈치, 거절 못 한 부탁, 분위기 수습에 에너지가 다 빠져나가고 있어요. 사람 사이에서 유독 지치는 타입이에요.",
+    rx: "착한 사람이 되려다 내가 먼저 고장 나요. 내 배터리를 지켜야 상대한테도 오래 다정할 수 있어요.",
+    routines: [
+      "오늘 온 부탁 하나에 “확인해 보고 내일 말씀드릴게요”로 10초 미루기",
+      "나를 가장 지치게 하는 관계·단톡방 알림 2시간 꺼 두기"
+    ]
+  },
+  numb: {
+    name: "무감각형",
+    badge: "🧊 냉소 · 감정 차단 신호",
+    color: "#2e7a62",
+    batPct: "19%",
+    batSub: "더 상처받지 않으려고 마음 스위치를 아예 내려 버린 상태",
+    desc: "짜증도, 기대도 예전만큼 안 올라와요. 게으른 게 아니라 마음이 너무 지쳐서 스스로 보호막을 쳐 버린 거예요.",
+    rx: "무감각은 고장이 아니라 비상 브레이크예요. 거창한 목표 대신 ‘감각 하나’부터 천천히 깨워 주세요.",
+    routines: [
+      "점심시간 5분, 휴대폰 없이 햇빛·바람 온도만 느끼며 걷기",
+      "오늘 가장 덜 싫었던 순간 하나만 한 단어로 적어 보기"
+    ]
+  }
+};
+
+let idx = 0;
+let answers = new Array(QUESTIONS.length).fill(0);
+
+const $ = (id) => document.getElementById(id);
+
+function show(view) {
+  ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+}
+
+function renderQ() {
+  const q = QUESTIONS[idx];
+  const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+  $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
+  $("q-pct").textContent = `${pct}%`;
+  $("q-fill").style.width = `${pct}%`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
+
+  const list = $("opt-list");
+  list.innerHTML = "";
+  CHOICES.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt-btn";
+    b.innerHTML = `<span>${c.label}</span><span style="color:var(--muted);font-size:12px;">${c.score}점</span>`;
+    b.onclick = () => {
+      b.blur();
+      answers[idx] = c.score;
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQ();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResult();
+      }
+    };
+    list.appendChild(b);
+  });
+}
+
+function showResult() {
+  const sums = { low: 0, heat: 0, leak: 0, numb: 0 };
+  QUESTIONS.forEach((q, i) => { sums[q.type] += answers[i]; });
+
+  const order = ["low", "heat", "leak", "numb"];
+  const topKey = order.reduce((a, b) => sums[b] > sums[a] ? b : a, "low");
+  const t = TYPES[topKey];
+
+  try {
+    localStorage.setItem("mgb_result_burnout", JSON.stringify({
+      name: t.name,
+      at: new Date().toISOString()
+    }));
+  } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+
+  $("r-badge").textContent = t.badge;
+  $("r-title").textContent = `당신은 「${t.name}」`;
+  $("r-desc").textContent = t.desc;
+  $("r-bat-pct").textContent = `마음 배터리 잔량 ${t.batPct}`;
+  $("r-bat-sub").textContent = t.batSub;
+  const batFill = $("r-bat-fill");
+  batFill.style.width = t.batPct;
+  batFill.style.background = t.color;
+
+  const labels = { low: "저전력형", heat: "과열형", leak: "누전형", numb: "무감각형" };
+  const colors = { low: "#2f7596", heat: "#d15b47", leak: "#c97a2b", numb: "#2e7a62" };
+  const axes = $("r-axes");
+  axes.innerHTML = "";
+  order.forEach(k => {
+    const pct = Math.round((sums[k] / 12) * 100);
+    axes.innerHTML += `
+      <div class="axis-row">
+        <div class="axis-head"><span>${labels[k]}</span><span>${sums[k]} / 12점</span></div>
+        <div class="axis-track"><div class="axis-fill" style="width:${pct}%;background:${colors[k]};"></div></div>
+      </div>`;
+  });
+
+  $("r-rx").textContent = t.rx;
+  const ul = $("r-routines");
+  ul.innerHTML = "";
+  t.routines.forEach(r => {
+    const li = document.createElement("li");
+    li.textContent = r;
+    ul.appendChild(li);
+  });
+
+  show("view-result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("btn-start").onclick = () => { idx = 0; answers.fill(0); renderQ(); show("view-quiz"); };
+$("btn-prev").onclick = () => { if (idx > 0) { idx--; renderQ(); } };
+$("btn-retry").onclick = () => { idx = 0; answers.fill(0); show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+</script>
+</body>
+</html>
