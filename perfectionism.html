@@ -358,7 +358,7 @@
     <div class="all-types hidden" id="all-types-list"></div>
 
     <div class="cta-stack">
-      <span class="cta-link cta-soon" aria-disabled="true">🛍️ 크몽 · 스마트스토어에서 보기 (링크 연결 예정)</span>
+      <span class="cta-link cta-soon" id="cta-soon" aria-disabled="true">🛍️ 크몽 · 스마트스토어에서 보기 (링크 연결 예정)</span>
       <a class="cta-link cta-secondary" href="index.html">← 마음경계 연구소 전체 테스트 보기</a>
       <button class="btn-ghost" id="btn-retry">↻ 테스트 다시 해보기</button>
     </div>
@@ -562,6 +562,7 @@ function showResult() {
   // 안정형일 때는 노트 안내 대신 유지 팁과 '4가지 유형 다 보기'를 보여 줌
   $("lbl-routine").textContent = isStable ? "유지 팁 한 가지" : "오늘 3분 자기자비(Self-Compassion) 연습";
   $("sell-box").classList.toggle("hidden", isStable);
+  $("cta-soon").classList.toggle("hidden", isStable);
   $("stable-note").classList.toggle("hidden", !isStable);
   $("btn-all-types").classList.toggle("hidden", !isStable);
   $("all-types-list").classList.add("hidden");
