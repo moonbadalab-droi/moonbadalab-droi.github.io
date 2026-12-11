@@ -323,6 +323,10 @@
     font-size: 34px;
   }
 
+  .type-icon.is-stable {
+    background: var(--sage-soft);
+  }
+
   .type-tag {
     font-size: 12px;
     font-weight: 700;
@@ -774,6 +778,7 @@
   function renderTypeDetail(key) {
     const t = key === "stable" ? STABLE : TYPES[key];
     document.getElementById("res-icon").textContent = t.icon;
+    document.getElementById("res-icon").classList.toggle("is-stable", key === "stable");
     document.getElementById("res-tag").textContent = t.tag;
     document.getElementById("res-name").textContent = t.name;
     document.getElementById("res-sub").textContent = t.sub;
