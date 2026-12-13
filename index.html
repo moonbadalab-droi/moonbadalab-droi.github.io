@@ -1022,11 +1022,11 @@
     position: relative;
     z-index: 1;
     margin-top: 64px;
-    padding: 54px 20px 58px;
+    padding: 54px 0 58px;
     background: #171918;
     color: #ffffff;
   }
-  .band-in { max-width: 800px; margin: 0 auto; }
+  .band-in { max-width: 800px; margin: 0 auto; padding: 0 20px; }
   .band-label {
     display: inline-block;
     font-size: 13px;
@@ -1071,7 +1071,8 @@
   }
   .band .btn-line:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.06); }
   @media (max-width: 460px) {
-    .band { padding: 46px 18px 50px; }
+    .band { padding: 46px 0 50px; }
+    .band-in { padding: 0 18px; }
     .band p { font-size: 17px; }
     .band-btns .btn { flex: 1 1 auto; }
   }
