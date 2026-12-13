@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3호 완벽주의 · 자기비판 테스트 · 마음경계 연구소</title>
 <meta name="description" content="남들에겐 괜찮다고 말하면서 유독 나에게만 잔인한 잣대를 들이댄다면. 12문항 2분이면 내 안의 감독관이 얼마나 엄격한지와 3분 자기자비 연습을 알려 드려요.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#151210">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f3">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <meta property="og:type" content="website">
@@ -32,23 +32,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
 
 <style>
-  /* 다크 모드를 기본값으로 고정 — 기기·브라우저의 라이트/다크 설정과 무관하게 항상 다크로 표시 */
+  /* 라이트 톤 고정 — 배경은 은은한 미색, 카드는 순백 (판매 사이트와 동일 톤) */
   :root {
-    color-scheme: dark;
-    --bg: #151210;
-    --surface: #25201c;
-    --surface-2: #2d2723;
-    --ink: #faf7f2;
-    --muted: #d4cbc0;
-    --sage: #58b395;
-    --sage-soft: #1f332c;
-    --terra: #e87c69;
-    --terra-soft: #38231f;
-    --blue: #6ab0d1;
-    --amber: #e39e54;
-    --plum: #b58cc0;
-    --line: #3a322d;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: light;
+    --bg: #faf8f3;
+    --surface: #ffffff;
+    --surface-2: #f4f2ec;
+    --ink: #18181b;
+    --muted: #52525b;
+    --sage: #1f6f54;
+    --sage-soft: #edf5f0;
+    --terra: #a8482c;
+    --terra-soft: #fdf3ef;
+    --blue: #2f6f96;
+    --amber: #9a6a12;
+    --plum: #7a4f8c;
+    --line: #e6e2d8;
+    --shadow: 0 12px 30px rgba(24, 24, 27, 0.07);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -99,15 +99,17 @@
   }
   h1 {
     font-family: 'Hahmlet', serif;
-    font-size: 25px; line-height: 1.35;
-    margin: 0 0 10px; font-weight: 700;
+    font-size: 29px; line-height: 1.3;
+    margin: 0 0 12px; font-weight: 800;
+    letter-spacing: -0.03em;
   }
-  .lead { font-size: 14.5px; color: var(--muted); margin: 0 0 22px; }
+  .lead { font-size: 15.5px; line-height: 1.68; color: var(--muted); margin: 0 0 22px; }
   .intro-note {
     background: var(--surface-2);
     border-radius: 14px;
-    padding: 14px 16px;
-    font-size: 13.5px;
+    padding: 15px 16px;
+    font-size: 14.5px;
+    line-height: 1.65;
     color: var(--ink);
     margin-bottom: 16px;
   }
@@ -126,7 +128,7 @@
   }
   .meta-box strong {
     display: block;
-    font-size: 14px;
+    font-size: 15.5px;
     color: var(--ink);
     margin-bottom: 2px;
   }
@@ -137,8 +139,8 @@
   }
   .btn-main {
     width: 100%; border: 0; border-radius: 16px;
-    background: var(--sage); color: #17120f;
-    font-size: 16px; font-weight: 700; padding: 15px 18px;
+    background: var(--sage); color: #ffffff;
+    font-size: 17px; font-weight: 800; padding: 16px 18px;
     cursor: pointer; transition: transform 0.12s ease;
   }
   .btn-main:active { transform: scale(0.985); }
@@ -156,16 +158,17 @@
   }
   .q-text {
     font-family: 'Hahmlet', serif;
-    font-size: 19px; line-height: 1.48;
-    margin: 6px 0 20px; font-weight: 600;
-    min-height: 58px;
+    font-size: 23px; line-height: 1.42;
+    margin: 8px 0 22px; font-weight: 700;
+    letter-spacing: -0.02em;
+    min-height: 62px;
   }
   .opt-list { display: flex; flex-direction: column; gap: 10px; }
   .opt-btn {
     width: 100%; text-align: left;
     background: var(--surface); border: 1.5px solid var(--line);
-    border-radius: 14px; padding: 14px 16px;
-    font-size: 14.5px; font-weight: 600; color: var(--ink);
+    border-radius: 14px; padding: 15px 16px;
+    font-size: 15.5px; font-weight: 600; color: var(--ink);
     cursor: pointer; display: flex; align-items: center; gap: 8px;
     outline: none;
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
@@ -198,8 +201,8 @@
     background: var(--surface-2); border-radius: 16px; padding: 14px 16px;
     margin: 14px 0 18px;
   }
-  .meter-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
-  .meter-track { height: 10px; background: var(--surface); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .meter-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .meter-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
   .meter-fill { height: 100%; border-radius: 999px; }
   .meter-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; display: block; }
   .axis-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 18px; }
@@ -209,11 +212,11 @@
   .axis-fill { height: 100%; border-radius: 999px; }
   .rx-box {
     background: var(--sage-soft); border-left: 4px solid var(--sage);
-    border-radius: 12px; padding: 14px 15px; margin-bottom: 16px;
-    font-size: 14px;
+    border-radius: 12px; padding: 15px 16px; margin-bottom: 16px;
+    font-size: 15px; line-height: 1.68;
   }
   .rx-box b { display: block; color: var(--sage); margin-bottom: 4px; font-size: 13px; }
-  .routine-list { margin: 0 0 18px; padding-left: 18px; font-size: 14px; }
+  .routine-list { margin: 0 0 18px; padding-left: 18px; font-size: 15px; line-height: 1.7; }
   .routine-list li { margin-bottom: 6px; }
 
   /* 판매처 안내 */
@@ -230,7 +233,7 @@
     color: var(--terra); background: var(--terra-soft);
     border-radius: 999px; padding: 3px 9px; margin-bottom: 8px;
   }
-  .sell-box b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .sell-box b { display: block; font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
   .sell-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
   .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
@@ -239,7 +242,7 @@
     background: var(--surface-2); border-radius: 14px;
     padding: 12px 14px; font-size: 13px;
   }
-  .mini-type-card strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .mini-type-card strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
   .mini-type-sub { font-size: 12px; color: var(--muted); }
   .all-types { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .stable-note {
@@ -250,9 +253,9 @@
   .stable-note b { color: var(--sage); }
   .cta-link {
     display: block; text-align: center; text-decoration: none;
-    border-radius: 14px; padding: 13px 16px; font-size: 14.5px; font-weight: 700;
+    border-radius: 14px; padding: 14px 16px; font-size: 15.5px; font-weight: 800;
   }
-  .cta-primary { background: var(--terra); color: #17120f; }
+  .cta-primary { background: var(--terra); color: #ffffff; }
   .cta-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
   .cta-soon {
     background: var(--surface-2); color: var(--muted);
@@ -404,7 +407,7 @@ const TYPES = {
   director: {
     name: "감독관형",
     badge: "🎬 기준 집착 · 자기지향 완벽주의",
-    color: "#b58cc0",
+    color: "#7a4f8c",
     sub: "기준을 한없이 높여 놓고 스스로를 매일 감시하는 상태",
     desc: "성실하고 책임감이 아주 강하지만, 90점을 받아도 남은 10점만 보느라 스스로에게 좀처럼 ‘수고했다’고 말해 주지 못하는 타입이에요.",
     rx: "감독관의 일은 ‘실수 색출’이 아니라 ‘완주 돕기’예요. 오늘은 100점이 아니라 ‘70점짜리 완성’에 통과 도장을 찍어 보세요.",
@@ -416,7 +419,7 @@ const TYPES = {
   eyes: {
     name: "눈치형",
     badge: "👀 타인 시선 · 사회부과 완벽주의",
-    color: "#6ab0d1",
+    color: "#2f6f96",
     sub: "타인의 실망을 막기 위해 빈틈을 허용하지 않는 상태",
     desc: "내가 진짜 원하는 것보다 ‘남 눈에 어떻게 보일까’가 기준이 되어 있어요. 칭찬을 받아도 안도감 대신 다음 기준이 올라가는 느낌을 받곤 해요.",
     rx: "세상 모든 사람의 기대를 다 맞출 수 있는 사람은 없어요. 남의 시선 점수표에서 오늘 딱 한 칸만 내려와 보세요.",
@@ -428,7 +431,7 @@ const TYPES = {
   delay: {
     name: "미루기형",
     badge: "⏳ 실패 회피형 완벽주의",
-    color: "#e39e54",
+    color: "#9a6a12",
     sub: "못 해낼까 봐 두려워서 출발선 앞에서 멈춰 선 상태",
     desc: "게을러서 미루는 게 아니에요! ‘기왕 할 거면 제대로 해야지’ 하는 마음이 너무 커서 오히려 시작 버튼이 무거워진 타입이에요.",
     rx: "완벽한 초안은 존재하지 않아요. ‘망한 초안’이라도 하나 써 놓아야 내일의 내가 고칠 수 있어요.",
@@ -440,7 +443,7 @@ const TYPES = {
   blame: {
     name: "자책형",
     badge: "🌧️ 자기비판 · 반추형",
-    color: "#e87c69",
+    color: "#a8482c",
     sub: "작은 실수를 빌미로 마음속 법정을 여는 상태",
     desc: "잘한 일은 당연하게 넘기고, 부족했던 한 장면만 줌인해서 밤새도록 복기해요. 가장 친한 친구에겐 절대 안 할 말을 나에게만 하고 있어요.",
     rx: "자책은 나를 성장시키지 않고 지치게만 해요. 내 안의 목소리가 너무 날카로울 땐 ‘가장 아끼는 친구에게 해줄 말’로 바꿔 보세요.",
@@ -455,7 +458,7 @@ const TYPES = {
 const STABLE = {
   name: "유연 · 자기친절 상태",
   badge: "🕊️ 안정 · 자기친절 양호",
-  color: "#58b395",
+  color: "#1f6f54",
   sub: "지금은 스스로를 몰아세우는 신호가 거의 없어요",
   desc: "과도한 완벽주의나 자기비판 신호가 거의 나타나지 않았어요! 지금의 건강한 기준을 잘 유지하고 계십니다.",
   rx: "지금의 기준은 건강해요. 잘한 일을 당연하게 넘기지 말고, 하루 한 번은 스스로에게 ‘수고했다’고 말해 주세요.",
@@ -573,7 +576,7 @@ function showResult() {
   $("r-strict-sub").textContent = t.sub;
 
   const labels = { director: "감독관형", eyes: "눈치형", delay: "미루기형", blame: "자책형" };
-  const colors = { director: "#b58cc0", eyes: "#6ab0d1", delay: "#e39e54", blame: "#e87c69" };
+  const colors = { director: "#7a4f8c", eyes: "#2f6f96", delay: "#9a6a12", blame: "#a8482c" };
   const axes = $("r-axes");
   axes.innerHTML = "";
   order.forEach(k => {

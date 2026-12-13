@@ -24,8 +24,8 @@
 
 확정 가격: **단품 5,900원** (정가 9,900원 · 40% 할인) / **3종 합본 13,900원** (정가 29,700원 · 53% 할인)
 
-디자인은 2026-12-13에 어두운 다크 톤에서 `gongbu-sudal.netlify.app` 같은 밝은 화이트 톤으로 전환했습니다.
-(테스트 3종 페이지 `boundary.html` · `burnout.html` · `perfectionism.html` 은 아직 다크 톤입니다.)
+디자인은 2026-12-13에 어두운 다크 톤에서 밝은 화이트 톤으로 전환하고, 이어서 배경만 아주 살짝 따뜻한 미색으로 낮췄습니다.
+판매 페이지와 테스트 3종 페이지(`boundary.html` · `burnout.html` · `perfectionism.html`)가 모두 같은 톤입니다.
 
 ## 구매 버튼 연결 (상품 등록 후 2군데만 수정)
 
@@ -65,7 +65,8 @@ const STORE = {
 
 ## 이미 반영된 사항
 
-- **화이트(라이트) 톤 기본 고정** — `:root` 에 라이트 변수를 두고 `prefers-color-scheme` 분기를 없애 기기 설정과 무관하게 항상 밝게 (`<meta name="color-scheme" content="light">`). 배경 `#ffffff` / 카드 흰색 + 은은한 테두리 `#dfe3e6`, 본문 `#18181b`, 보조 `#3f3f46`·`#52525b`, 포인트 딥그린 `#1f6f54` 로 대비를 높였습니다.
+- **화이트(라이트) 톤 + 은은한 미색 배경** — `:root` 에 라이트 변수를 두고 `prefers-color-scheme` 분기를 없애 기기 설정과 무관하게 항상 밝게 (`<meta name="color-scheme" content="light">`). 배경은 순백이 아니라 아주 살짝 따뜻한 미색 `#faf8f3`, 카드는 순백 `#ffffff`, 보조 패널 `#f4f2ec`, 테두리 `#e2ded4`·`#ebe7de`, 본문 `#18181b`, 보조 `#3f3f46`·`#52525b`, 포인트 딥그린 `#1f6f54`·테라코타 `#a8482c` 입니다.
+- **큼직한 핵심 타이포** — 히어로 제목 `clamp(34px, 8.8vw, 54px)`, 섹션 제목 `clamp(27px, 6.9vw, 39px)`, 가격 `34px`, 테스트 문항 `23px`, 결과 헤드라인 `29px` 로 키워 눈에 들어오게 했습니다.
 - 모바일 우선 반응형 (`.wrap` 최대 780px, 640px·720px 분기), 하단 고정 CTA 바는 720px 미만에서만 표시
 - 상단 sticky 내비 + 앵커 이동 (`scroll-padding-top`), 모션 최소화 설정 존중 (`prefers-reduced-motion`)
 - FAQ는 `<details>` 로 접힘 (자바스크립트 없이 동작)
