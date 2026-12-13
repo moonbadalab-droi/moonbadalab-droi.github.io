@@ -150,53 +150,47 @@
   }
 
   /* ── 히어로 ─────────────────────────────── */
-  .hero { padding: 30px 0 8px; text-align: center; }
-  .hero-otter {
-    width: 128px; height: 128px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    background: #efe4d2;
-    object-fit: contain;
-    padding: 6px;
-    box-shadow: 0 10px 26px rgba(24, 24, 27, 0.10);
-  }
+  .hero { padding: 42px 0 8px; text-align: center; }
   .eyebrow {
     display: inline-block;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--sage);
     background: var(--sage-soft);
     border: 1px solid var(--sage-line);
     border-radius: 999px;
-    padding: 5px 12px;
+    padding: 6px 14px;
   }
   h1 {
-    font-size: clamp(34px, 8.8vw, 54px);
-    line-height: 1.26;
+    font-size: clamp(34px, 9.2vw, 56px);
+    line-height: 1.2;
     font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 18px 0 0;
+    letter-spacing: -0.035em;
+    margin: 20px 0 0;
+    text-wrap: balance;
   }
   h1 em {
     font-style: normal;
     color: var(--gold);
   }
   .hero-lead {
-    margin: 18px auto 0;
-    max-width: 33em;
-    font-size: 16px;
-    line-height: 1.75;
+    margin: 20px auto 0;
+    max-width: 30em;
+    font-size: 16.5px;
+    line-height: 1.8;
     color: var(--muted);
+    text-wrap: pretty;
   }
   .hero-lead b { color: var(--ink); font-weight: 700; }
   .hero-btns {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin: 22px auto 0;
-    max-width: 420px;
+    margin: 26px auto 0;
+    max-width: 430px;
   }
+  .hero-btns .btn { font-size: 17px; padding: 17px 20px; }
   .hero-chips {
     display: flex;
     flex-wrap: wrap;
@@ -792,11 +786,11 @@
 
   <!-- 히어로 -->
   <header class="hero">
-    <img class="hero-otter" src="assets/otter.png?v=3" alt="마음경계 연구소 수달 소장님" width="128" height="128">
     <span class="eyebrow">상담심리 기반 · 로그인 없이 3분</span>
     <h1 class="serif">마음이 지치는 건,<br><em>의지가 약해서가 아닙니다.</em></h1>
     <p class="hero-lead">
-      관계에서 새는 에너지, 쉬어도 풀리지 않는 피로, 나에게만 엄격한 잣대.
+      사람 만나고 나면 늘 방전되고, 주말 내내 쉬어도 개운하지 않다면.<br>
+      관계에서 새는 에너지, 나에게만 엄격한 잣대 —
       3개의 자가진단으로 <b>내가 어디서 지치는지</b> 먼저 확인하고,
       하루 10분 워크북으로 <b>연습할 수 있는 문장</b>을 익혀 보세요.
     </p>
