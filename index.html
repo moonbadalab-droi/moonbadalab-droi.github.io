@@ -1076,24 +1076,11 @@
     .band-btns .btn { flex: 1 1 auto; }
   }
 
-  /* 워크북 섹션도 다크 — 바로 위 밴드와 한 구간으로 이어지게 */
-  #workbooks {
-    padding: 58px 0 66px;
-    background: #18181b;
-    color: #ffffff;
-  }
+  /* 워크북 섹션은 다시 밝은 미색 배경 + 순백 카드 */
+  #workbooks { padding: 62px 0 30px; background: transparent; }
   .wk-in { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-  #workbooks .chapter { color: #7cc4a5; }
-  #workbooks .chapter i { color: #a1a1aa; }
-  #workbooks .chapter::after { background: linear-gradient(90deg, #3f3f46, transparent); }
-  #workbooks h2 { color: #ffffff; }
-  #workbooks .sub { color: #d4d4d8; }
-  #workbooks .sub b { color: #ffffff; }
-  #workbooks .book,
-  #workbooks .price-strip { color: var(--ink); }
-  #workbooks .gallery figcaption { color: #a1a1aa; }
   @media (max-width: 460px) {
-    #workbooks { padding: 48px 0 56px; }
+    #workbooks { padding: 48px 0 24px; }
   }
 
   /* 모바일에서도 메뉴 4개를 한 줄에 */
