@@ -448,19 +448,20 @@
 
   /* ── 워크북 ─────────────────────────────── */
   .price-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
+    display: grid;
+    gap: 3px;
     margin-top: 18px;
-    padding: 13px 16px;
+    padding: 14px 16px;
     border-radius: 14px;
     background: linear-gradient(120deg, rgba(233, 201, 141, 0.10), rgba(234, 146, 124, 0.07));
     border: 1px solid rgba(233, 201, 141, 0.28);
     font-size: 13px;
     color: var(--muted);
   }
-  .price-strip b { color: var(--gold); font-weight: 800; }
+  .price-strip .ps-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .ps-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .ps-row b { color: var(--ink); font-size: 15px; font-weight: 800; }
+  .ps-row span { color: var(--dim); font-size: 12.5px; }
 
   .book {
     background: var(--surface);
@@ -963,10 +964,9 @@
     </p>
 
     <div class="price-strip">
-      <span>출시 기간 한정가</span>
-      <b>단품 5,900원</b><span>(정가 9,900원 · 40% 할인)</span>
-      <span aria-hidden="true">·</span>
-      <b>3종 합본 13,900원</b><span>(정가 29,700원 · 53% 할인)</span>
+      <span class="ps-label">출시 기간 한정가</span>
+      <div class="ps-row"><b>단품 5,900원</b><span>정가 9,900원 · 40% 할인</span></div>
+      <div class="ps-row"><b>3종 합본 13,900원</b><span>정가 29,700원 · 53% 할인</span></div>
     </div>
 
     <!-- 1호 -->
