@@ -1,57 +1,81 @@
-# 마음경계 연구소 · 공개 웹용 테스트 3종
+# 마음경계 연구소 · 공식 판매 사이트 + 무료 테스트 3종
 
 인스타그램 · 스레드 · 카카오톡 프로필 링크에 그대로 걸 수 있는 정적 웹 패키지입니다.
 서버 · 빌드 · 앱 설치가 필요 없고, 폴더째 어디에 올려도 그대로 동작합니다.
 
+## 2026-12-13 개편 — 공식 판매 사이트로 전환
+
+`index.html` 은 테스트 허브에서 **고전환 판매 랜딩페이지**로 바뀌었습니다.
+무료 테스트 3종은 그대로 살아 있고, 랜딩의 각 단계가 테스트 → 워크북 소개 → 구매로 이어집니다.
+
+섹션 구성 (`index.html`)
+
+| # | 섹션 | id |
+|---|---|---|
+| — | 히어로 (헤드라인 · 3분 테스트 · 수치 요약) | `#top` |
+| 01 | 무료 테스트 3종 카드 (리드 마그넷) | `#tests` |
+| 02 | 공감 체크 — "혹시 지금 이 상태 아닙니까" 4장 | `#empathy` |
+| 03 | 해결 원리 — 알아차림 → 연습 → 매일 10분 기록 | `#how` |
+| 04 | 워크북 1~3호 + 3종 합본 · 미리보기 | `#workbooks` |
+| 05 | 구매 안내 (형식·전달·환불·저작권) | `#guide` |
+| 06 | 이런 분께 맞습니다 / 권하지 않습니다 | `#fit` |
+| 07 | 저자 소개 (문바다) | `#author` |
+| 08 | FAQ · 면책 | `#faq` |
+
+확정 가격: **단품 5,900원** (정가 9,900원 · 40% 할인) / **3종 합본 13,900원** (정가 29,700원 · 53% 할인)
+
+## 구매 버튼 연결 (상품 등록 후 2군데만 수정)
+
+`index.html` 맨 아래 `<script>` 안의 `STORE` 객체가 유일한 설정 지점입니다.
+
+```js
+const STORE = {
+  live: false,                                        // ← 상품 등록을 마치면 true
+  home: "https://smartstore.naver.com/moonbada_lab",  // 확인된 스토어 주소
+  b1: "",   // 1호 관계 경계선 상품 URL
+  b2: "",   // 2호 번아웃 리셋 상품 URL
+  b3: "",   // 3호 완벽주의 상품 URL
+  set: ""   // 3종 합본 상품 URL
+};
+```
+
+- 상품 페이지 주소 형식: `https://smartstore.naver.com/moonbada_lab/products/상품번호`
+- `live: true` + 상품 URL 입력 → 각 카드의 `🛍️ 스마트스토어에서 구매하기` 버튼이 곧바로 결제창으로 이동
+- URL을 비워 두면 `home`(스토어 홈)으로 연결
+- `live: false` 인 동안에는 버튼을 누르면 "상품 등록 준비 중" 안내 문구가 카드 안에 표시됩니다.
+  ※ 스마트스토어 스토어 URL은 **상품이 1개 이상 등록되어야 활성화**되므로, 그전에는 스토어 홈으로 보내지 않습니다.
+
 ## 파일 구성
 
 ```
-public-tests/
-├── index.html          ← 마음경계 연구소 허브 (프로필 링크용 메인)
+├── index.html          ← 공식 판매 사이트 (프로필 링크용 메인)
 ├── boundary.html       ← 1호 관계 경계선 유형 테스트 (8문항)
 ├── burnout.html        ← 2호 내 마음 배터리 테스트 (12문항)
 ├── perfectionism.html  ← 3호 완벽주의 · 자기비판 테스트 (12문항)
 └── assets/
-    ├── otter.png       ← 수달 소장님 (허브 히어로 · 소개)
-    └── og-image.png    ← 링크 공유 미리보기 이미지 (1200×630)
+    ├── otter.png       ← 수달 소장님 (히어로 · 저자 소개)
+    ├── og-image.png    ← 링크 공유 미리보기 이미지 (1200×630, v9)
+    └── books/
+        ├── b1-cover.jpg · b2-cover.jpg · b3-cover.jpg  ← 워크북 표지 (780×1102)
+        └── b1-page.jpg · b2-page.jpg · b3-page.jpg      ← 본문 미리보기 (700×989)
 ```
 
-## 배포 (유지비 0원)
+## 이미 반영된 사항
 
-1. GitHub Pages: 새 저장소에 이 폴더 내용을 올리고 Settings → Pages → Branch `main` / `/root` 선택
-2. 또는 Vercel · Netlify에 폴더를 끌어다 놓기 (드래그 앤 드롭 배포)
-3. 발급된 주소(예: `https://아이디.github.io/mindboundary/`)를 인스타 프로필 링크에 등록
+- **다크 모드 기본 고정** — `:root` 에 다크 변수를 두고 `prefers-color-scheme` 분기를 없애 기기 설정과 무관하게 항상 다크 (`<meta name="color-scheme" content="dark">`). 본문 `#fdf9f3`, 보조 `#d9d0c5` 로 대비를 높였습니다.
+- 모바일 우선 반응형 (`.wrap` 최대 780px, 640px·720px 분기), 하단 고정 CTA 바는 720px 미만에서만 표시
+- 상단 sticky 내비 + 앵커 이동 (`scroll-padding-top`), 모션 최소화 설정 존중 (`prefers-reduced-motion`)
+- FAQ는 `<details>` 로 접힘 (자바스크립트 없이 동작)
+- 테스트 결과 화면의 CTA가 판매 페이지 워크북 섹션(`index.html#workbooks`)으로 연결
+- 테스트 페이지 상단·하단 링크는 `index.html#tests` (다른 테스트 보기)
+- 모든 테스트 결과는 `localStorage` 에만 저장 (서버 전송 없음). 랜딩 카드에 "최근 결과" 배지 표시
 
-## 배포 후 바꿀 것 (5분)
+## 배포
 
-- [ ] **공유 미리보기 이미지 주소**: 카카오톡 · 인스타 · 스레드는 `og:image` **절대 주소**만 읽습니다.
-      네 파일 모두에서 `content="assets/og-image.png"` 를 `content="https://내주소/assets/og-image.png"` 로 바꿔 주세요.
-      (`og:image`, `twitter:image` 두 줄씩, 파일당 2곳)
-- [ ] **판매처 링크**: 워크북이 크몽 · 스마트스토어에 열리면
-      - `boundary.html`: `<span class="btn btn-sage btn-soon">` → `<a class="btn btn-sage" href="판매주소">`
-      - `burnout.html` · `perfectionism.html`: `<span class="cta-link cta-soon">` → `<a class="cta-link cta-primary" href="판매주소">`
-      - `index.html` 허브: `<span class="btn-soon">` → `<a class="btn-soon" href="판매주소" style="text-decoration:none">`
+GitHub Pages: `moonbadalab-droi/moonbadalab-droi.github.io` → Settings → Pages → Branch `main` / `/root`
+공개 주소: https://moonbadalab-droi.github.io/
 
-      문구에서 "(링크 연결 예정)"만 지우면 나머지 디자인은 그대로 유지됩니다. 해당 스타일(`cta-primary`, `btn-soon`)은 지금도 CSS에 남아 있어요.
-- [ ] (선택) `og:url`, 검색엔진용 `sitemap.xml` 추가
+## 검사
 
-## 이미 반영된 공개 웹 사항
-
-- Pretendard · Hahmlet 웹폰트 CDN, 모바일 반응형 viewport, **다크 모드 기본 적용** — `:root` 에 다크 변수를 두고 `prefers-color-scheme` 분기를 없애 기기의 라이트/다크 설정과 무관하게 항상 다크로 표시 (`<meta name="color-scheme" content="dark">`)
-- 페이지별 `og:title` · `og:description` · `twitter:card` (공유 시 제목·설명 카드 표시)
-- 미니앱 전용 `prompt:` 링크 제거 → "크몽 · 스마트스토어에서 보기 (링크 연결 예정)" 안내로 교체
-- 모든 테스트 페이지 상단 · 하단에 `← 마음경계 연구소 전체 테스트 보기` 링크
-- 결과는 `localStorage` 에만 저장 (서버 전송 없음). 허브에서 "최근 결과" 배지로 표시
-- 어떤 유형도 두드러지지 않을 때(예: 모든 문항 `전혀 아니다`, 또는 최고 유형이 25% 이하)는 4유형 대신 안정형 결과를 보여 줍니다 — `🌿 균형 잡힌 경계선 (안정형)` · `🔋 완충 · 안정 상태` · `🕊️ 유연 · 자기친절 상태`
-- 자가진단 고지 문구를 모든 페이지 하단에 추가
-- 첫 소개 화면·허브 카드에서 4유형 이름을 미리 노출하지 않고, 대신 스포일러 없는 한 줄 소개(예: "지금 내 경계선 패턴과 거절 연습법 찾기")만 보여 줍니다 (결과 화면에서는 그대로 표시)
-- "무료" 표기를 허브 히어로 칩·title·description·og/twitter 메타에서 제거 ("로그인 없음"은 유지)
-- 문항 선택 시 선택지에 테두리·배경·✓ 선택 표시(`.selected`, `aria-pressed="true"`)를 보여 준 뒤 약 220ms 뒤 다음 문항으로 넘어가고, 이전 문항으로 돌아오면 고른 답이 선택 표시된 채로 나옵니다 (연타 중복 방지 포함)
-- 수달 프로필은 `border-radius: 50%` + 크림색 배경(`#efe4d2`)의 동그란 원형이고, 테두리 선(border/ring)은 넣지 않습니다 — `assets/otter.png` 는 배경이 투명한 수달 그림이고 원형은 CSS가 그립니다. 다크 모드에서도 크림색 원은 그대로 두어 수달 그림이 배경에 묻히지 않습니다
-
-## 검사 결과
-
-- 정적 검사: 태그 균형, 로컬 링크 · 이미지 경로, 필수 메타태그, 금지 패턴(prompt:, alert, data-wide) — 4/4 통과
-- 동작 검사: quickjs + DOM 스텁으로 각 페이지의 실제 인라인 스크립트를 실행해
-  시작 → 문항 진행 → 이전 문항 → 결과 산출 → 유형 카드 전환 → 다시 하기 → localStorage 저장까지 확인
-  (2026-12-11 기준: boundary 35/35, burnout 32/32, perfectionism 26/26, hub 12/12 + 결과 배지 2/2 — 선택 표시·220ms 지연 이동·이전 문항 선택 유지 포함)
+- 정적 검사: 태그 균형, 중복 id, CSS 괄호, 로컬 링크·이미지 경로, 금지 패턴(`prompt:`, `alert(`, `data-wide`) — 4/4 통과
+- 배포 후 라이브 URL에서 데스크톱·모바일 렌더링과 테스트 3종 진행을 실제로 확인합니다.
