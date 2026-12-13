@@ -1096,6 +1096,14 @@
   }
 
   /* 모바일에서도 메뉴 4개를 한 줄에 */
+  /* 워크북 카드는 모바일에선 표지를 위에 두고 글자를 전폭으로 */
+  @media (max-width: 560px) {
+    .book-top { grid-template-columns: 1fr; gap: 14px; }
+    .book-cover { width: 130px; }
+    .book h3 { font-size: 22px; }
+    .book-meta { gap: 6px; }
+  }
+
   /* 단계 카드는 모바일에서 번호를 위에 두고 글자를 전폭으로 */
   @media (max-width: 640px) {
     .step { grid-template-columns: 1fr; gap: 6px; }
