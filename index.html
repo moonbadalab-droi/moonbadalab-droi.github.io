@@ -6,7 +6,7 @@
 <title>마음경계 연구소 · 관계 경계선·번아웃·완벽주의 워크북 (단품 5,900원)</title>
 <meta name="description" content="관계에서 새는 에너지, 쉬어도 풀리지 않는 피로, 나에게만 엄격한 잣대. 2분 무료 자가진단으로 지금 내가 어디서 지치는지 확인하고, 하루 10분 워크북으로 연습하세요. 단품 5,900원 · 3종 합본 13,900원.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f9f7f2">
+<meta name="theme-color" content="#f5f6f8">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <!-- Open Graph (카카오톡 · 인스타그램 · 스레드 · X 미리보기) -->
@@ -36,12 +36,12 @@
   /* 화이트(라이트) 톤을 기본값으로 고정 — 배경만 아주 살짝 따뜻한 미색, 카드는 순백 */
   :root {
     color-scheme: light;
-    --bg: #faf8f3;
+    --bg: #f5f6f8;
     --bg-2: #f4f2ec;
     --surface: #ffffff;
-    --surface-2: #f3f1ea;
-    --line: #e2ded4;
-    --line-soft: #ebe7de;
+    --surface-2: #eff1f4;
+    --line: #e5e7eb;
+    --line-soft: #eceef2;
     --ink: #18181b;
     --muted: #3f3f46;
     --dim: #52525b;
@@ -754,12 +754,12 @@
      2026-12-13 개편 — 더 밝은 미색 배경 · 내부는 순백 · 좌측 정렬 중심 · 큰 글씨
      ══════════════════════════════════════════════════════════ */
   :root {
-    --bg: #f9f7f2;          /* 한 단계 더 밝은 미색 */
+    --bg: #f5f6f8;          /* 아주 연한 쿨그레이 */
     --bg-2: #ffffff;        /* 내부 박스는 무조건 순백 */
     --surface: #ffffff;
     --surface-2: #ffffff;
-    --line: #e4e2da;
-    --line-soft: #eceae3;
+    --line: #e5e7eb;
+    --line-soft: #eceef2;
     --ink: #141417;
     --muted: #35353c;
     --dim: #4b4b53;
@@ -770,22 +770,25 @@
     font-size: 17.5px;
     line-height: 1.78;
   }
-  body::before {
-    background:
-      radial-gradient(90% 46% at 50% -8%, rgba(31, 111, 84, 0.035), transparent 62%),
-      radial-gradient(70% 38% at 92% 22%, rgba(168, 72, 44, 0.025), transparent 60%);
-  }
+  body::before { background: none; }
   .wrap { max-width: 800px; padding: 0 20px; }
 
   /* 상단 바 */
-  .nav { background: rgba(249, 247, 242, 0.92); }
+  .nav { background: rgba(255, 255, 255, 0.94); }
   .nav-in { max-width: 800px; padding: 12px 20px; }
   .brand { font-size: 15.5px; }
   .nav-links { font-size: 14.5px; gap: 20px; }
   .nav-cta { font-size: 14px; padding: 9px 16px; }
 
-  /* 히어로 — 좌측 정렬 */
-  .hero { padding: 44px 0 6px; text-align: left; }
+  /* 히어로 — 첫 화면은 순백 배경, 좌측 정렬 */
+  .hero {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    background: #ffffff;
+    padding: 46px calc(50vw - 50% + 20px) 40px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
   .eyebrow { font-size: 14px; padding: 7px 15px; }
   h1 {
     font-size: clamp(40px, 10.2vw, 60px);
@@ -814,7 +817,7 @@
   .btn { font-size: 17px; border-radius: 15px; padding: 16px 20px; }
 
   /* 숫자 스트립 */
-  .stats { margin-top: 30px; border-radius: 18px; }
+  .stats { margin-top: 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--line-soft); }
   .stat { padding: 16px 14px; text-align: left; }
   .stat b { font-size: 25px; }
   .stat span { display: block; margin-top: 3px; font-size: 14px; color: var(--dim); }
@@ -988,7 +991,7 @@
   footer.page-foot p { font-size: 13.5px; line-height: 1.75; }
 
   /* 모바일 하단 CTA */
-  .mobile-cta { background: rgba(249, 247, 242, 0.96); }
+  .mobile-cta { background: rgba(255, 255, 255, 0.96); }
   .mobile-cta { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
   .mobile-cta a { font-size: 16.5px; font-weight: 800; padding: 15px 10px; letter-spacing: -0.01em; }
   .mobile-cta small { display: none; }
@@ -1100,6 +1103,7 @@
   @media (max-width: 460px) {
     body { font-size: 17px; }
     .wrap { padding: 0 18px; }
+    .hero { padding: 38px calc(50vw - 50% + 18px) 34px; }
     .hero-lead { font-size: 18.5px; }
     .sub { font-size: 17.5px; }
     .nav-in { padding: 9px 14px; }
@@ -1442,12 +1446,24 @@
         <figcaption>1호 · 죄책감 없는 거절 3단계</figcaption>
       </figure>
       <figure>
+        <img src="assets/books/b1-page2.jpg" alt="1호 워크북 상황별 거절 대화 스크립트 페이지" width="700" height="989" loading="lazy">
+        <figcaption>1호 · 상황별 거절 대화 스크립트 20선</figcaption>
+      </figure>
+      <figure>
         <img src="assets/books/b2-page.jpg" alt="2호 워크북 1주차 페이지" width="700" height="989" loading="lazy">
         <figcaption>2호 · 1주차 방전 멈추기</figcaption>
       </figure>
       <figure>
+        <img src="assets/books/b2-page2.jpg" alt="2호 워크북 5분 마이크로 리셋 카드 페이지" width="700" height="989" loading="lazy">
+        <figcaption>2호 · 5분 마이크로 리셋 카드</figcaption>
+      </figure>
+      <figure>
         <img src="assets/books/b3-page.jpg" alt="3호 노트 1주차 페이지" width="700" height="989" loading="lazy">
         <figcaption>3호 · 1주차 기준 내려놓기</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/books/b3-page2.jpg" alt="3호 노트 5분 망한 초안 만들기 페이지" width="700" height="989" loading="lazy">
+        <figcaption>3호 · 5분 망한 초안 만들기</figcaption>
       </figure>
     </div>
   </section>
