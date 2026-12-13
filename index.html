@@ -1075,6 +1075,26 @@
     .band-btns .btn { flex: 1 1 auto; }
   }
 
+  /* 워크북 섹션도 다크 — 바로 위 밴드와 한 구간으로 이어지게 */
+  #workbooks {
+    margin: 0 calc(50% - 50vw);
+    padding: 58px calc(50vw - 50% + 20px) 66px;
+    background: #18181b;
+    color: #ffffff;
+  }
+  #workbooks .chapter { color: #7cc4a5; }
+  #workbooks .chapter i { color: #a1a1aa; }
+  #workbooks .chapter::after { background: linear-gradient(90deg, #3f3f46, transparent); }
+  #workbooks h2 { color: #ffffff; }
+  #workbooks .sub { color: #d4d4d8; }
+  #workbooks .sub b { color: #ffffff; }
+  #workbooks .book,
+  #workbooks .price-strip { color: var(--ink); }
+  #workbooks .gallery figcaption { color: #a1a1aa; }
+  @media (max-width: 460px) {
+    #workbooks { padding: 48px calc(50vw - 50% + 18px) 56px; }
+  }
+
   /* 모바일에서도 메뉴 4개를 한 줄에 */
   /* 단계 카드는 모바일에서 번호를 위에 두고 글자를 전폭으로 */
   @media (max-width: 640px) {
