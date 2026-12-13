@@ -172,7 +172,12 @@
   }
   h1 em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--sage);
+    font-weight: 900;
+  }
+  h2 .pt {
+    color: var(--sage);
+    font-weight: 900;
   }
   .hero-lead {
     margin: 20px auto 0;
@@ -463,10 +468,12 @@
   @media (min-width: 480px) { .book-top { grid-template-columns: 150px 1fr; gap: 20px; } }
   .book-cover {
     width: 100%;
-    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
     border: 1px solid var(--line);
-    box-shadow: 0 10px 22px rgba(24, 24, 27, 0.12);
-    background: #fdf9f2;
+    box-shadow: 0 8px 20px rgba(24, 24, 27, 0.08);
+    background: #ffffff;
   }
   .book-no {
     font-size: 11px;
@@ -989,11 +996,30 @@
   footer.page-foot { padding: 38px 0 12px; text-align: left; }
   footer.page-foot p { font-size: 13.5px; line-height: 1.75; }
 
-  /* 모바일 하단 CTA */
-  .mobile-cta { background: rgba(255, 255, 255, 0.96); }
-  .mobile-cta { padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); gap: 6px; }
-  .mobile-cta a { font-size: 16.5px; font-weight: 800; padding: 15px 8px; letter-spacing: -0.01em; border-radius: 12px; }
-  .mobile-cta .m1 { border: 2px solid var(--sage); }
+  /* 모바일 하단 CTA — 처음 위에서는 숨기고 스크롤 시 표시, 슬림한 높이 */
+  .mobile-cta {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+    gap: 8px;
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .mobile-cta.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-cta a {
+    font-size: 14.5px;
+    font-weight: 800;
+    height: 42px;
+    padding: 0 12px;
+    letter-spacing: -0.01em;
+    border-radius: 8px;
+  }
+  .mobile-cta .m1 { border: 1.5px solid var(--sage); }
   .mobile-cta .m2 { background: #ffffff; color: var(--sage); border: 2px solid var(--sage); }
   .mobile-cta small { display: none; }
 
@@ -1174,7 +1200,7 @@
   <!-- 01 테스트 -->
   <section id="tests">
     <div class="chapter"><i>01</i> 먼저 내 상태부터</div>
-    <h2 class="serif">2분이면, 내 마음이<br>어디서 새는지 보입니다</h2>
+    <h2 class="serif">2분이면, 내 마음이<br><span class="pt">어디서 새는지</span> 보입니다</h2>
     <p class="sub">
       진단이 아니라 <b>지금의 습관을 비추는 질문</b>이에요. 결과는 서버로 보내지 않고 지금 쓰는 브라우저에만 남습니다.
       마음에 가까운 것부터 하나 골라 보세요.
@@ -1237,7 +1263,7 @@
   <!-- 02 공감 -->
   <section id="empathy">
     <div class="chapter"><i>02</i> 혹시 지금 이 상태 아닙니까</div>
-    <h2 class="serif">하나도 낯설지 않다면,<br>이유가 있습니다</h2>
+    <h2 class="serif">하나도 낯설지 않다면,<br><span class="pt">이유가 있습니다</span></h2>
     <p class="sub">상담실에서 만난 이야기들도 늘 비슷한 자리에서 시작됐어요.</p>
 
     <div class="empathy">
@@ -1334,7 +1360,7 @@
 <section id="workbooks">
   <div class="wk-in">
     <div class="chapter"><i>04</i> 워크북 3권</div>
-    <h2 class="serif">4주 · 2주 · 14일,<br>하루 한 장</h2>
+    <h2 class="serif">4주 · 2주 · 14일,<br><span class="pt">하루 딱 한 장</span></h2>
     <p class="sub">
       세 권 모두 <b>A4 PDF</b>예요. 인쇄해서 쓰거나, 태블릿(굿노트 등)에 넣어 필기하면 됩니다.
       순백 배경에 얇은 테두리만 써서 흑백으로 인쇄해도 잉크가 적게 듭니다.
@@ -1349,7 +1375,7 @@
     <!-- 1호 -->
     <article class="book" id="book1">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b1-cover.jpg" alt="4주 바운더리 워크북 표지" width="780" height="1102" loading="lazy">
+        <img class="book-cover" src="assets/thumbs/썸네일_b1_관계경계선.png" alt="4주 바운더리 워크북 썸네일" width="1000" height="1000" loading="lazy">
         <div>
           <div class="book-no">1호 · 관계 경계선</div>
           <h3 class="serif">관계에서 덜 지치는<br>4주 바운더리 워크북</h3>
@@ -1376,7 +1402,7 @@
     <!-- 2호 -->
     <article class="book" id="book2">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b2-cover.jpg" alt="2주 번아웃 리셋 워크북 표지" width="780" height="1102" loading="lazy">
+        <img class="book-cover" src="assets/thumbs/썸네일_b2_번아웃리셋.png" alt="2주 번아웃 리셋 워크북 썸네일" width="1000" height="1000" loading="lazy">
         <div>
           <div class="book-no">2호 · 번아웃</div>
           <h3 class="serif">2주 번아웃<br>리셋 워크북</h3>
@@ -1403,7 +1429,7 @@
     <!-- 3호 -->
     <article class="book" id="book3">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b3-cover.jpg" alt="14일 완벽주의 내려놓기 노트 표지" width="780" height="1102" loading="lazy">
+        <img class="book-cover" src="assets/thumbs/썸네일_b3_완벽주의내려놓기.png" alt="14일 완벽주의 내려놓기 노트 썸네일" width="1000" height="1000" loading="lazy">
         <div>
           <div class="book-no">3호 · 완벽주의</div>
           <h3 class="serif">14일 완벽주의<br>내려놓기 노트</h3>
@@ -1430,7 +1456,7 @@
     <!-- 3종 합본 -->
     <article class="book set" id="set">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b1-cover.jpg" alt="1~3호 워크북 3종 합본" width="780" height="1102" loading="lazy">
+        <img class="book-cover" src="assets/thumbs/썸네일_set_3종합본.png" alt="1~3호 워크북 3종 합본 썸네일" width="1000" height="1000" loading="lazy">
         <div>
           <span class="set-badge">세 권을 한 번에</span>
           <div class="book-no">3종 합본 · PDF 3개</div>
@@ -1691,6 +1717,16 @@
         el.hidden = false;
       } catch (e) { /* 저장소를 쓸 수 없는 환경이면 표시하지 않음 */ }
     });
+    // 스크롤 시에만 모바일 하단 CTA 노출
+    var mCta = document.querySelector(".mobile-cta");
+    if (mCta) {
+      var toggleCta = function () {
+        if (window.scrollY > 360) mCta.classList.add("show");
+        else mCta.classList.remove("show");
+      };
+      window.addEventListener("scroll", toggleCta, { passive: true });
+      toggleCta();
+    }
   })();
 </script>
 </body>
