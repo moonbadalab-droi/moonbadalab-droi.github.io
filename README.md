@@ -24,6 +24,9 @@
 
 확정 가격: **단품 5,900원** (정가 9,900원 · 40% 할인) / **3종 합본 13,900원** (정가 29,700원 · 53% 할인)
 
+디자인은 2026-12-13에 어두운 다크 톤에서 `gongbu-sudal.netlify.app` 같은 밝은 화이트 톤으로 전환했습니다.
+(테스트 3종 페이지 `boundary.html` · `burnout.html` · `perfectionism.html` 은 아직 다크 톤입니다.)
+
 ## 구매 버튼 연결 (상품 등록 후 2군데만 수정)
 
 `index.html` 맨 아래 `<script>` 안의 `STORE` 객체가 유일한 설정 지점입니다.
@@ -62,7 +65,7 @@ const STORE = {
 
 ## 이미 반영된 사항
 
-- **다크 모드 기본 고정** — `:root` 에 다크 변수를 두고 `prefers-color-scheme` 분기를 없애 기기 설정과 무관하게 항상 다크 (`<meta name="color-scheme" content="dark">`). 본문 `#fdf9f3`, 보조 `#d9d0c5` 로 대비를 높였습니다.
+- **화이트(라이트) 톤 기본 고정** — `:root` 에 라이트 변수를 두고 `prefers-color-scheme` 분기를 없애 기기 설정과 무관하게 항상 밝게 (`<meta name="color-scheme" content="light">`). 배경 `#ffffff` / 카드 흰색 + 은은한 테두리 `#dfe3e6`, 본문 `#18181b`, 보조 `#3f3f46`·`#52525b`, 포인트 딥그린 `#1f6f54` 로 대비를 높였습니다.
 - 모바일 우선 반응형 (`.wrap` 최대 780px, 640px·720px 분기), 하단 고정 CTA 바는 720px 미만에서만 표시
 - 상단 sticky 내비 + 앵커 이동 (`scroll-padding-top`), 모션 최소화 설정 존중 (`prefers-reduced-motion`)
 - FAQ는 `<details>` 로 접힘 (자바스크립트 없이 동작)
