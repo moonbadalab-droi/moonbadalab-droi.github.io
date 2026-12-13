@@ -782,13 +782,12 @@
 
   /* 히어로 — 첫 화면은 순백 배경, 좌측 정렬 */
   .hero {
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
     background: #ffffff;
-    padding: 46px calc(50vw - 50% + 20px) 40px;
+    padding: 46px 0 40px;
     border-bottom: 1px solid var(--line);
     text-align: left;
   }
+  .hero-in { max-width: 800px; margin: 0 auto; padding: 0 20px; }
   .eyebrow { font-size: 14px; padding: 7px 15px; }
   h1 {
     font-size: clamp(40px, 10.2vw, 60px);
@@ -992,8 +991,10 @@
 
   /* 모바일 하단 CTA */
   .mobile-cta { background: rgba(255, 255, 255, 0.96); }
-  .mobile-cta { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
-  .mobile-cta a { font-size: 16.5px; font-weight: 800; padding: 15px 10px; letter-spacing: -0.01em; }
+  .mobile-cta { padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); gap: 6px; }
+  .mobile-cta a { font-size: 16.5px; font-weight: 800; padding: 15px 8px; letter-spacing: -0.01em; border-radius: 12px; }
+  .mobile-cta .m1 { border: 2px solid var(--sage); }
+  .mobile-cta .m2 { background: #ffffff; color: var(--sage); border: 2px solid var(--sage); }
   .mobile-cta small { display: none; }
 
   /* 상단 내비게이션 */
@@ -1077,11 +1078,11 @@
 
   /* 워크북 섹션도 다크 — 바로 위 밴드와 한 구간으로 이어지게 */
   #workbooks {
-    margin: 0 calc(50% - 50vw);
-    padding: 58px calc(50vw - 50% + 20px) 66px;
+    padding: 58px 0 66px;
     background: #18181b;
     color: #ffffff;
   }
+  .wk-in { max-width: 800px; margin: 0 auto; padding: 0 20px; }
   #workbooks .chapter { color: #7cc4a5; }
   #workbooks .chapter i { color: #a1a1aa; }
   #workbooks .chapter::after { background: linear-gradient(90deg, #3f3f46, transparent); }
@@ -1092,7 +1093,7 @@
   #workbooks .price-strip { color: var(--ink); }
   #workbooks .gallery figcaption { color: #a1a1aa; }
   @media (max-width: 460px) {
-    #workbooks { padding: 48px calc(50vw - 50% + 18px) 56px; }
+    #workbooks { padding: 48px 0 56px; }
   }
 
   /* 모바일에서도 메뉴 4개를 한 줄에 */
@@ -1131,7 +1132,9 @@
   @media (max-width: 460px) {
     body { font-size: 17px; }
     .wrap { padding: 0 18px; }
-    .hero { padding: 38px calc(50vw - 50% + 18px) 34px; }
+    .hero { padding: 38px 0 34px; }
+    .hero-in,
+    .wk-in { padding: 0 18px; }
     .hero-lead { font-size: 18.5px; }
     .sub { font-size: 17.5px; }
     .nav-in { padding: 9px 14px; }
@@ -1157,10 +1160,9 @@
   </div>
 </nav>
 
-<div class="wrap" id="top">
-
-  <!-- 히어로 -->
-  <header class="hero">
+<!-- 히어로 — 첫 화면은 순백 -->
+<header class="hero" id="top">
+  <div class="hero-in">
     <span class="eyebrow">상담심리 기반 · 2분 자가진단</span>
     <h1 class="serif">마음이 지치는 건,<br><em>의지가 약해서가 아닙니다.</em></h1>
     <p class="hero-lead">
@@ -1177,8 +1179,10 @@
       <div class="stat"><b>94쪽</b><span>워크북 3권</span></div>
       <div class="stat"><b>10분</b><span>하루 연습</span></div>
     </div>
-  </header>
+  </div>
+</header>
 
+<div class="wrap">
   <!-- 01 테스트 -->
   <section id="tests">
     <div class="chapter"><i>01</i> 먼저 내 상태부터</div>
@@ -1338,9 +1342,9 @@
     </div>
   </section>
 
-<div class="wrap">
-  <!-- 04 워크북 -->
-  <section id="workbooks">
+<!-- 04 워크북 — 다크 구간 -->
+<section id="workbooks">
+  <div class="wk-in">
     <div class="chapter"><i>04</i> 워크북 3권</div>
     <h2 class="serif">4주 · 2주 · 14일,<br>하루 한 장</h2>
     <p class="sub">
@@ -1494,8 +1498,10 @@
         <figcaption>3호 · 5분 망한 초안 만들기</figcaption>
       </figure>
     </div>
-  </section>
+  </div>
+</section>
 
+<div class="wrap">
   <!-- 05 구매 안내 -->
   <section id="guide">
     <div class="chapter"><i>05</i> 구매 안내</div>
