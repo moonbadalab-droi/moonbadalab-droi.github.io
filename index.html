@@ -894,23 +894,41 @@
   .kw span { font-size: 12.5px; padding: 3px 9px; background: var(--surface); }
   .basis { margin-top: 16px; font-size: 15px; line-height: 1.7; }
 
-  /* 비교 — 모바일에서는 한 줄씩 가로로 꽉 차게 */
-  .compare { gap: 10px; margin-top: 20px; }
-  .compare div {
-    font-size: 16px;
-    line-height: 1.6;
-    text-align: left;
-    padding: 16px 18px;
+  /* 비교 — 한눈에 비교되는 3줄 가로 표 카드 */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 22px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    overflow: hidden;
   }
-  .compare div b { font-size: 16.5px; color: var(--muted); margin-bottom: 5px; }
-  .compare .best { color: var(--ink); }
-  .compare .best b { color: var(--sage); }
-  @media (max-width: 720px) {
-    .compare { grid-template-columns: 1fr; }
+  .compare div {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+    font-size: 14.5px;
+    line-height: 1.5;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 0;
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: 0;
+    color: var(--muted);
+    word-break: keep-all;
   }
+  .compare div:last-child { border-bottom: 0; }
+  .compare div b { display: block; font-size: 14.5px; color: var(--dim); margin-bottom: 0; font-weight: 700; }
+  .compare .best {
+    background: #f2faf6;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .compare .best b { color: var(--sage); font-weight: 800; }
 
   /* 워크북 */
   .price-strip { margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); gap: 5px; font-size: 15.5px; }
@@ -1339,9 +1357,9 @@
     </p>
 
     <div class="compare" aria-label="읽고 끝내기와 매일 쓰기의 차이">
-      <div><b>읽고 덮기</b>“맞아, 내 얘기야”<br>하고 끝</div>
-      <div><b>저장만 하기</b>좋은 글은 늘지만<br>남는 문장은 없음</div>
-      <div class="best"><b>하루 10분 쓰기</b>내 문장으로 남아<br>다음에 꺼내 씀</div>
+      <div><b>읽고 덮기</b><span>“맞아, 내 얘기야” 하고 끝</span></div>
+      <div><b>저장만 하기</b><span>좋은 글은 늘지만 남는 문장은 없음</span></div>
+      <div class="best"><b>하루 10분 쓰기</b><span>내 문장으로 남아 다음에 꺼내 씀</span></div>
     </div>
   </section>
 </div>
