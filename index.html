@@ -986,9 +986,31 @@
   .mobile-cta a { font-size: 16.5px; font-weight: 800; padding: 15px 10px; letter-spacing: -0.01em; }
   .mobile-cta small { display: none; }
 
+  /* 최상단 다크 띠 배너 */
+  .topbar {
+    background: #18181b;
+    color: #f2f2ef;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-align: center;
+    padding: 10px 16px;
+    line-height: 1.5;
+  }
+
+  /* 상단 내비게이션 */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .nav-links a { color: var(--muted); }
+
   /* 상단바 수달 아이콘 (테두리 없이) */
   .brand-otter {
-    width: 26px; height: 26px;
+    width: 28px; height: 28px;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -1055,25 +1077,52 @@
     .band-btns .btn { flex: 1 1 auto; }
   }
 
+  /* 모바일에서도 메뉴 4개를 한 줄에 */
+  @media (max-width: 767px) {
+    .nav-in { gap: 8px; padding: 10px 14px; }
+    .brand { font-size: 14.5px; gap: 6px; flex: 0 1 auto; }
+    .nav-links {
+      display: flex;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: 10px;
+      font-size: 13.5px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links a { white-space: nowrap; }
+    .nav-cta { display: none; }
+  }
+
   @media (max-width: 460px) {
     body { font-size: 17px; }
     .wrap { padding: 0 18px; }
     .hero-lead { font-size: 18.5px; }
     .sub { font-size: 17.5px; }
+    .topbar { font-size: 12.5px; padding: 9px 14px; }
+    .nav-in { padding: 9px 14px; }
+    .brand { font-size: 14px; }
+    .brand-otter { width: 25px; height: 25px; }
+    .nav-links { gap: 9px; font-size: 13px; }
   }
 </style>
 </head>
 <body>
 
+<!-- 최상단 다크 띠 배너 -->
+<div class="topbar" role="note">
+  무료 테스트 공개 · 로그인 없이 바로 진단 · 3분 자가진단 3종
+</div>
+
 <!-- 상단 바 -->
 <nav class="nav" aria-label="주요 메뉴">
   <div class="nav-in">
-    <a class="brand" href="#top"><img class="brand-otter" src="assets/otter.png?v=4" alt="" width="26" height="26"><span>마음경계 연구소</span></a>
+    <a class="brand" href="#top"><img class="brand-otter" src="assets/otter.png?v=4" alt="" width="28" height="28"><span>마음경계 연구소</span></a>
     <div class="nav-links">
-      <a href="#tests">무료 테스트</a>
+      <a href="#tests">테스트</a>
+      <a href="#empathy">이런 분께</a>
+      <a href="#how">방법</a>
       <a href="#workbooks">워크북</a>
-      <a href="#author">저자</a>
-      <a href="#faq">FAQ</a>
     </div>
     <a class="nav-cta" href="#tests">3분 테스트</a>
   </div>
