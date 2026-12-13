@@ -6,7 +6,7 @@
 <title>1호 관계 경계선 유형 테스트 · 마음경계 연구소</title>
 <meta name="description" content="나는 왜 관계에서 유독 빨리 지칠까? 8문항 2분이면 내 경계선 패턴과 오늘 바로 써먹을 거절 한 마디를 확인할 수 있어요.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#fdfcf9">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <meta property="og:type" content="website">
@@ -555,6 +555,51 @@
   }
 
   .hidden { display: none !important; }
+
+  /* ══════════════════════════════════════════════════
+     2026-12-13 개편 — 더 밝은 미색 · 내부 순백 · 큰 글씨 · 좌측 정렬
+     ══════════════════════════════════════════════════ */
+  :root {
+    --bg: #fdfcf9;
+    --surface-2: #f6f4ee;   /* 진행 바·트랙 등 옅은 면에만 */
+    --border: #e4e1d8;
+    --text-dim: #3f3f46;
+  }
+  html, body { font-size: 17px; }
+  body { padding: max(16px, env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 600px; gap: 18px; }
+  .top-nav a { font-size: 13.5px; }
+  .brand-bar { font-size: 13.5px; }
+  .brand-pill { font-size: 13.5px; padding: 6px 12px; }
+  .card { padding: 26px 22px; border-radius: 24px; }
+  .eyebrow { font-size: 13px; padding: 5px 12px; margin-bottom: 14px; }
+  h1 { font-size: clamp(31px, 8.4vw, 37px); line-height: 1.26; margin-bottom: 14px; }
+  .lead { font-size: 17.5px; line-height: 1.72; margin-bottom: 22px; }
+  .meta-box { background: var(--surface); border: 1px solid var(--border); padding: 14px 8px; }
+  .meta-box strong { font-size: 17px; }
+  .meta-box span { font-size: 12.5px; }
+  .btn { font-size: 17.5px; padding: 17px 18px; }
+  .progress-num { font-size: 13.5px; }
+  .q-title { font-size: 24px; line-height: 1.4; }
+  .choice-btn { font-size: 17px; line-height: 1.5; padding: 16px 17px; }
+  .btn-ghost { font-size: 14px; }
+  .result-hero { text-align: left; padding-bottom: 20px; }
+  .type-icon { margin: 0 0 14px; width: 76px; height: 76px; font-size: 36px; }
+  .type-tag { font-size: 13.5px; }
+  .type-name { font-size: 31px; }
+  .type-sub { font-size: 16.5px; line-height: 1.62; }
+  .section-label { font-size: 13.5px; margin-bottom: 10px; }
+  .insight-box { background: var(--surface); border: 1px solid var(--border); padding: 16px 17px; font-size: 16.5px; line-height: 1.7; }
+  .script-box { padding: 16px 17px; font-size: 16.5px; line-height: 1.7; }
+  .bar-row { font-size: 13.5px; grid-template-columns: 88px 1fr 36px; }
+  .upsell-card { background: var(--surface); border: 1.5px solid var(--accent); padding: 20px; }
+  .upsell-badge { font-size: 13px; }
+  .upsell-title { font-size: 21px; }
+  .upsell-desc { font-size: 15.5px; line-height: 1.62; }
+  .mini-type-card { background: var(--surface); border: 1px solid var(--border); padding: 14px 16px; font-size: 15px; }
+  .stable-note { text-align: left; font-size: 14.5px; }
+  .foot-note { font-size: 12.5px; }
+  .back-link { font-size: 14.5px; }
 </style>
 </head>
 <body>

@@ -6,7 +6,7 @@
 <title>마음경계 연구소 · 관계 경계선·번아웃·완벽주의 워크북 (단품 5,900원)</title>
 <meta name="description" content="관계에서 새는 에너지, 쉬어도 풀리지 않는 피로, 나에게만 엄격한 잣대. 3분 무료 자가진단으로 지금 내가 어디서 지치는지 확인하고, 하루 10분 워크북으로 연습하세요. 단품 5,900원 · 3종 합본 13,900원.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#fdfcf9">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <!-- Open Graph (카카오톡 · 인스타그램 · 스레드 · X 미리보기) -->
@@ -764,6 +764,294 @@
     * { transition: none !important; }
   }
   :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; border-radius: 4px; }
+
+  /* ══════════════════════════════════════════════════════════
+     2026-12-13 개편 — 더 밝은 미색 배경 · 내부는 순백 · 좌측 정렬 중심 · 큰 글씨
+     ══════════════════════════════════════════════════════════ */
+  :root {
+    --bg: #fdfcf9;          /* 한 단계 더 밝은 미색 */
+    --bg-2: #ffffff;        /* 내부 박스는 무조건 순백 */
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --line: #e4e2da;
+    --line-soft: #eceae3;
+    --ink: #141417;
+    --muted: #35353c;
+    --dim: #4b4b53;
+  }
+
+  body {
+    background: var(--bg);
+    font-size: 17.5px;
+    line-height: 1.78;
+  }
+  body::before {
+    background:
+      radial-gradient(90% 46% at 50% -8%, rgba(31, 111, 84, 0.035), transparent 62%),
+      radial-gradient(70% 38% at 92% 22%, rgba(168, 72, 44, 0.025), transparent 60%);
+  }
+  .wrap { max-width: 800px; padding: 0 20px; }
+
+  /* 상단 바 */
+  .nav { background: rgba(253, 252, 249, 0.92); }
+  .nav-in { max-width: 800px; padding: 12px 20px; }
+  .brand { font-size: 15.5px; }
+  .nav-links { font-size: 14.5px; gap: 20px; }
+  .nav-cta { font-size: 14px; padding: 9px 16px; }
+
+  /* 히어로 — 좌측 정렬 */
+  .hero { padding: 44px 0 6px; text-align: left; }
+  .eyebrow { font-size: 14px; padding: 7px 15px; }
+  h1 {
+    font-size: clamp(40px, 10.2vw, 60px);
+    line-height: 1.16;
+    letter-spacing: -0.038em;
+    margin: 18px 0 0;
+    text-wrap: pretty;
+  }
+  .hero-lead {
+    margin: 22px 0 0;
+    max-width: 34em;
+    font-size: 19.5px;
+    line-height: 1.78;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .hero-btns {
+    margin: 28px 0 0;
+    max-width: 460px;
+    align-items: stretch;
+  }
+  .hero-btns .btn { font-size: 18px; padding: 18px 22px; }
+  .hero-chips { justify-content: flex-start; gap: 8px; margin-top: 18px; }
+  .chip { font-size: 13.5px; padding: 5px 12px; background: var(--surface); border: 1px solid var(--line); }
+
+  .btn { font-size: 17px; border-radius: 15px; padding: 16px 20px; }
+
+  /* 숫자 스트립 */
+  .stats { margin-top: 30px; border-radius: 18px; }
+  .stat { padding: 16px 14px; text-align: left; }
+  .stat b { font-size: 25px; }
+  .stat span { display: block; margin-top: 3px; font-size: 14px; color: var(--dim); }
+
+  /* 섹션 */
+  section { padding: 62px 0 0; }
+  .chapter { font-size: 13.5px; letter-spacing: 0.06em; }
+  h2 {
+    font-size: clamp(32px, 7.8vw, 44px);
+    line-height: 1.26;
+    margin: 12px 0 0;
+    letter-spacing: -0.028em;
+  }
+  .sub { margin-top: 14px; font-size: 18.5px; line-height: 1.75; color: var(--muted); }
+  .card { border: 1px solid var(--line); padding: 24px; }
+
+  /* 테스트 카드 */
+  .test-list { gap: 14px; margin-top: 24px; }
+  .test-card { border: 1px solid var(--line); padding: 22px 20px 20px; }
+  .card-no { font-size: 12.5px; }
+  .card-title { font-size: 22px; }
+  .hook { margin-top: 12px; font-size: 17px; line-height: 1.7; }
+  .card-foot { margin-top: 14px; }
+  .meta { font-size: 13.5px; }
+  .go { font-size: 14.5px; }
+  .recent { font-size: 13px; padding: 4px 11px; }
+
+  /* 공감 카드 */
+  .empathy { gap: 12px; margin-top: 24px; }
+  .emp { background: var(--surface); border: 1px solid var(--line-soft); border-left: 3px solid var(--sage-line); padding: 18px 18px 16px; }
+  .emp q { font-size: 20px; line-height: 1.6; }
+  .emp .tag { font-size: 13px; }
+  .emp-close {
+    margin-top: 18px;
+    padding: 17px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--sage);
+    font-size: 17.5px;
+    line-height: 1.72;
+  }
+
+  /* 3단계 */
+  .steps { gap: 12px; margin-top: 24px; }
+  .step { grid-template-columns: 48px 1fr; gap: 16px; border: 1px solid var(--line); padding: 20px 20px 18px; }
+  .step-n { font-size: 22px; }
+  .step h3 { font-size: 21.5px; }
+  .step p { margin-top: 8px; font-size: 17px; line-height: 1.72; }
+  .kw span { font-size: 12.5px; padding: 3px 9px; background: var(--surface); }
+  .basis { margin-top: 16px; font-size: 15px; line-height: 1.7; }
+
+  /* 비교 */
+  .compare { gap: 10px; margin-top: 20px; }
+  .compare div { font-size: 15px; line-height: 1.55; text-align: left; padding: 14px 13px; background: var(--surface); border: 1px solid var(--line-soft); }
+  .compare div b { font-size: 15.5px; color: var(--muted); margin-bottom: 5px; }
+  .compare .best { background: var(--sage-soft); border-color: var(--sage-line); }
+
+  /* 워크북 */
+  .price-strip { margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); gap: 5px; font-size: 15.5px; }
+  .price-strip .ps-label { font-size: 13px; }
+  .ps-row b { font-size: 19px; }
+  .ps-row span { font-size: 14.5px; }
+
+  .book { border: 1px solid var(--line); padding: 20px; margin-top: 16px; }
+  .book-no { font-size: 12.5px; }
+  .book h3 { font-size: 23px; }
+  .book-hook { margin-top: 9px; font-size: 16px; line-height: 1.68; }
+  .book-meta span { font-size: 12.5px; padding: 3px 8px; }
+  .toc { margin-top: 16px; padding-top: 14px; gap: 9px; }
+  .toc li { grid-template-columns: 68px 1fr; gap: 12px; font-size: 15.5px; line-height: 1.65; }
+  .toc li b { font-size: 13.5px; }
+  .highlight { margin-top: 14px; font-size: 15.5px; line-height: 1.65; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--terra); }
+
+  /* 가격 — 과하게 강조하지 않고 단정하게 */
+  .price-row { margin-top: 18px; padding-top: 15px; gap: 9px; }
+  .price-now { font-size: 22px; letter-spacing: -0.02em; }
+  .price-now .won { font-size: 15px; font-weight: 700; }
+  .price-was { font-size: 15px; }
+  .off { font-size: 12.5px; padding: 3px 9px; }
+  .buy-note { font-size: 15px; line-height: 1.62; padding: 12px 14px; }
+
+  .set { background: var(--surface); border: 1px solid var(--gold-line); box-shadow: var(--shadow-sm); }
+  .set-badge { font-size: 12.5px; }
+  .set-includes { gap: 8px; margin-top: 14px; font-size: 15.5px; }
+
+  .gallery { margin: 24px -20px 0; padding-left: 20px; padding-right: 20px; }
+  .gallery figcaption { font-size: 13.5px; text-align: left; }
+
+  /* 맞고/안 맞고 */
+  .fit { gap: 14px; margin-top: 24px; }
+  .fit-box { background: var(--surface); border: 1px solid var(--line); padding: 20px; }
+  .fit-box h3 { font-size: 19px; margin-bottom: 12px; }
+  .fit-yes { border-color: var(--sage-line); }
+  .fit-no { border-color: var(--terra-line); }
+  .fit-box li { font-size: 16.5px; line-height: 1.65; margin-bottom: 8px; padding-left: 17px; }
+
+  /* 저자 — 수달 프로필은 테두리 없이 */
+  .author { margin-top: 24px; }
+  .author-top { gap: 16px; }
+  .author-top img {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: #f7f0e4;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    object-fit: contain;
+  }
+  .author-name { font-size: 22px; }
+  .author-role { font-size: 14.5px; }
+  .credits { gap: 7px; margin-top: 16px; }
+  .credits span { font-size: 13px; padding: 4px 11px; background: var(--surface); }
+  .author p { margin-top: 16px; font-size: 16.5px; line-height: 1.72; }
+  blockquote { margin-top: 18px; padding: 16px 18px; font-size: 18px; line-height: 1.62; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--sage); }
+
+  /* 구매 안내 */
+  .guide { margin-top: 24px; }
+  .guide-row { grid-template-columns: 88px 1fr; gap: 14px; padding: 15px 18px; font-size: 16px; background: var(--surface); }
+  .guide-row b { font-size: 14px; }
+  .ready { margin-top: 14px; font-size: 15px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); }
+
+  /* FAQ */
+  .faq { margin-top: 22px; }
+  summary { font-size: 17.5px; padding: 18px 32px 18px 2px; }
+  summary::after { top: 16px; font-size: 17px; }
+  details p { font-size: 16.5px; line-height: 1.7; }
+
+  /* 마무리 */
+  .final {
+    margin-top: 62px;
+    text-align: left;
+    padding: 36px 26px 34px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .final p { margin-top: 14px; font-size: 17.5px; color: var(--muted); }
+  .final .hero-btns { margin-top: 22px; }
+
+  footer.page-foot { padding: 38px 0 12px; text-align: left; }
+  footer.page-foot p { font-size: 13.5px; line-height: 1.75; }
+
+  /* 모바일 하단 CTA */
+  .mobile-cta { background: rgba(253, 252, 249, 0.96); }
+  .mobile-cta { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  .mobile-cta a { font-size: 16.5px; font-weight: 800; padding: 15px 10px; letter-spacing: -0.01em; }
+  .mobile-cta small { display: none; }
+
+  /* 상단바 수달 아이콘 (테두리 없이) */
+  .brand-otter {
+    width: 26px; height: 26px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    object-fit: contain;
+    flex: none;
+  }
+
+  /* 다크 포인트 밴드 — 전체 폭 */
+  .band {
+    position: relative;
+    z-index: 1;
+    margin-top: 64px;
+    padding: 54px 20px 58px;
+    background: #171918;
+    color: #ffffff;
+  }
+  .band-in { max-width: 800px; margin: 0 auto; }
+  .band-label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #7cc4a5;
+  }
+  .band h2 {
+    margin: 14px 0 0;
+    font-size: clamp(31px, 7.6vw, 43px);
+    line-height: 1.26;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    color: #ffffff;
+    text-wrap: pretty;
+  }
+  .band p {
+    margin: 18px 0 0;
+    max-width: 34em;
+    font-size: 18px;
+    line-height: 1.72;
+    color: #c8cbc6;
+    text-wrap: pretty;
+  }
+  .band-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .band .btn { font-size: 17.5px; padding: 16px 24px; }
+  .band .btn-fill {
+    background: #1f6f54;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+  .band .btn-fill:hover { filter: brightness(1.08); }
+  .band .btn-line {
+    background: transparent;
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+  }
+  .band .btn-line:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+  @media (max-width: 460px) {
+    .band { padding: 46px 18px 50px; }
+    .band p { font-size: 17px; }
+    .band-btns .btn { flex: 1 1 auto; }
+  }
+
+  @media (max-width: 460px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 18px; }
+    .hero-lead { font-size: 18.5px; }
+    .sub { font-size: 17.5px; }
+  }
 </style>
 </head>
 <body>
@@ -771,7 +1059,7 @@
 <!-- 상단 바 -->
 <nav class="nav" aria-label="주요 메뉴">
   <div class="nav-in">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span>마음경계 연구소</span></a>
+    <a class="brand" href="#top"><img class="brand-otter" src="assets/otter.png?v=4" alt="" width="26" height="26"><span>마음경계 연구소</span></a>
     <div class="nav-links">
       <a href="#tests">무료 테스트</a>
       <a href="#workbooks">워크북</a>
@@ -786,7 +1074,7 @@
 
   <!-- 히어로 -->
   <header class="hero">
-    <span class="eyebrow">상담심리 기반 · 로그인 없이 3분</span>
+    <span class="eyebrow">상담심리 기반 · 3분 자가진단</span>
     <h1 class="serif">마음이 지치는 건,<br><em>의지가 약해서가 아닙니다.</em></h1>
     <p class="hero-lead">
       사람 만나고 나면 늘 방전되고, 주말 내내 쉬어도 개운하지 않다면.
@@ -795,14 +1083,8 @@
     </p>
     <div class="hero-btns">
       <a class="btn btn-primary" href="#tests">3분 테스트로 내 상태 확인하기</a>
-      <a class="btn btn-ghost" href="#workbooks">워크북 보기 · 단품 5,900원</a>
+      <a class="btn btn-ghost" href="#workbooks">워크북 살펴보기</a>
     </div>
-    <div class="hero-chips">
-      <span class="chip">로그인 없음</span>
-      <span class="chip">결과는 내 브라우저에만</span>
-      <span class="chip">워크북 3권 94쪽</span>
-    </div>
-
     <div class="stats">
       <div class="stat"><b>3분</b><span>자가진단 3종</span></div>
       <div class="stat"><b>94쪽</b><span>워크북 3권</span></div>
@@ -957,7 +1239,25 @@
       <div class="best"><b>하루 10분 쓰기</b>내 문장으로 남아<br>다음에 꺼내 씀</div>
     </div>
   </section>
+</div>
 
+  <!-- 다크 포인트 밴드 -->
+  <section class="band" aria-label="매일의 연습">
+    <div class="band-in">
+      <span class="band-label">매일의 연습</span>
+      <h2 class="serif">방법은 세 마디,<br>바뀌는 건 매일의 한 장입니다</h2>
+      <p>
+        몸의 신호를 알아차리고, 그 자리에서 쓸 문장을 익히고, 하루 한 장을 채우는 것.
+        세 가지만 매일 이어지면 됩니다. 4주 · 2주 · 14일, 오늘 무엇을 펼지 정해 두었습니다.
+      </p>
+      <div class="band-btns">
+        <a class="btn btn-fill" href="#workbooks">워크북 보러 가기</a>
+        <a class="btn btn-line" href="#tests">3분 테스트 먼저</a>
+      </div>
+    </div>
+  </section>
+
+<div class="wrap">
   <!-- 04 워크북 -->
   <section id="workbooks">
     <div class="chapter"><i>04</i> 워크북 3권</div>
@@ -1085,7 +1385,7 @@
     </article>
 
     <!-- 안 미리보기 -->
-    <h2 class="serif" style="font-size:24px; margin-top:36px;">안을 먼저 들여다보세요</h2>
+    <h2 class="serif" style="font-size:30px; margin-top:40px;">안을 먼저 들여다보세요</h2>
     <p class="sub">빈칸을 채우는 페이지예요. 옆으로 넘겨 보실 수 있습니다.</p>
     <div class="gallery" role="group" aria-label="워크북 미리보기">
       <figure>
@@ -1221,7 +1521,7 @@
     <p>먼저 내 상태를 확인하고, 필요할 때 워크북으로 이어가세요.</p>
     <div class="hero-btns">
       <a class="btn btn-primary" href="#tests">3분 테스트 시작하기</a>
-      <a class="btn btn-ghost" href="#workbooks">워크북 보기 · 5,900원부터</a>
+      <a class="btn btn-ghost" href="#workbooks">워크북 살펴보기</a>
     </div>
   </div>
 
@@ -1237,8 +1537,8 @@
 
 <!-- 모바일 하단 CTA -->
 <div class="mobile-cta">
-  <a class="m1" href="#tests">3분 테스트<small>로그인 없음</small></a>
-  <a class="m2" href="#workbooks">워크북<small>5,900원부터</small></a>
+  <a class="m1" href="#tests">3분 테스트</a>
+  <a class="m2" href="#workbooks">워크북</a>
 </div>
 
 <script>
