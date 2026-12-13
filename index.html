@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마음경계 연구소 · 관계 경계선·번아웃·완벽주의 워크북 (단품 5,900원)</title>
 <meta name="description" content="관계에서 새는 에너지, 쉬어도 풀리지 않는 피로, 나에게만 엄격한 잣대. 3분 무료 자가진단으로 지금 내가 어디서 지치는지 확인하고, 하루 10분 워크북으로 연습하세요. 단품 5,900원 · 3종 합본 13,900원.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#141110">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <!-- Open Graph (카카오톡 · 인스타그램 · 스레드 · X 미리보기) -->
@@ -33,25 +33,29 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
 
 <style>
-  /* 다크 모드를 기본값으로 고정 — 기기·브라우저의 라이트/다크 설정과 무관하게 항상 다크로 표시 */
+  /* 화이트(라이트) 톤을 기본값으로 고정 — 기기·브라우저의 라이트/다크 설정과 무관하게 항상 밝게 표시 */
   :root {
-    color-scheme: dark;
-    --bg: #141110;
-    --bg-2: #1a1614;
-    --surface: #221d1a;
-    --surface-2: #2b2420;
-    --line: #3d342e;
-    --line-soft: #302924;
-    --ink: #fdf9f3;
-    --muted: #d9d0c5;
-    --dim: #b6aa9d;
-    --sage: #74c8a8;
-    --sage-soft: #1d332c;
-    --sage-line: #2f5c4e;
-    --terra: #ea927c;
-    --terra-soft: #3a241e;
-    --gold: #e9c98d;
-    --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-2: #f8f9f7;
+    --surface: #ffffff;
+    --surface-2: #f3f4f2;
+    --line: #dfe3e6;
+    --line-soft: #e9ecee;
+    --ink: #18181b;
+    --muted: #3f3f46;
+    --dim: #52525b;
+    --sage: #1f6f54;
+    --sage-soft: #edf5f0;
+    --sage-line: #c9e0d5;
+    --terra: #a8482c;
+    --terra-soft: #fdf3ef;
+    --terra-line: rgba(168, 72, 44, 0.26);
+    --gold: #7a5a10;
+    --gold-bg: #fdf7e6;
+    --gold-line: rgba(122, 90, 16, 0.26);
+    --shadow: 0 14px 34px rgba(24, 24, 27, 0.08);
+    --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05), 0 8px 20px rgba(24, 24, 27, 0.04);
     --r: 22px;
   }
 
@@ -78,8 +82,8 @@
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(90% 46% at 50% -8%, rgba(116, 200, 168, 0.10), transparent 62%),
-      radial-gradient(70% 38% at 92% 22%, rgba(234, 146, 124, 0.07), transparent 60%);
+      radial-gradient(90% 46% at 50% -8%, rgba(31, 111, 84, 0.05), transparent 62%),
+      radial-gradient(70% 38% at 92% 22%, rgba(168, 72, 44, 0.035), transparent 60%);
     z-index: 0;
   }
 
@@ -96,7 +100,7 @@
     position: sticky;
     top: 0;
     z-index: 60;
-    background: rgba(20, 17, 16, 0.86);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line-soft);
@@ -134,7 +138,7 @@
     flex: none;
     font-size: 13px;
     font-weight: 800;
-    color: #10231d;
+    color: #ffffff;
     background: var(--sage);
     border-radius: 999px;
     padding: 8px 14px;
@@ -154,7 +158,7 @@
     background: #efe4d2;
     object-fit: contain;
     padding: 6px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 10px 26px rgba(24, 24, 27, 0.10);
   }
   .eyebrow {
     display: inline-block;
@@ -205,7 +209,7 @@
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 4px 10px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--bg-2);
   }
 
   .btn {
@@ -225,7 +229,7 @@
     transition: transform .12s ease, filter .12s ease;
   }
   .btn:active { transform: scale(0.985); }
-  .btn-primary { background: var(--sage); color: #0f231c; box-shadow: 0 10px 26px rgba(116, 200, 168, 0.18); }
+  .btn-primary { background: var(--sage); color: #ffffff; box-shadow: 0 10px 24px rgba(31, 111, 84, 0.18); }
   .btn-primary:hover { filter: brightness(1.06); }
   .btn-ghost {
     background: var(--surface);
@@ -236,8 +240,9 @@
   .btn-buy {
     width: 100%;
     background: var(--terra);
-    color: #2b1109;
+    color: #ffffff;
     margin-top: 14px;
+    box-shadow: 0 10px 24px rgba(168, 72, 44, 0.16);
   }
   .btn-buy:hover { filter: brightness(1.06); }
   .btn-buy.is-pending { background: var(--surface-2); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
@@ -292,9 +297,10 @@
 
   .card {
     background: var(--surface);
-    border: 1px solid var(--line-soft);
+    border: 1px solid var(--line);
     border-radius: var(--r);
     padding: 20px;
+    box-shadow: var(--shadow-sm);
   }
 
   /* ── 테스트 3종 ─────────────────────────── */
@@ -308,6 +314,7 @@
     color: var(--ink);
     position: relative;
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
     transition: border-color .15s ease, transform .15s ease;
   }
   .test-card::before {
@@ -353,7 +360,7 @@
     border-radius: 999px;
     padding: 3px 9px;
   }
-  .recent-stable { color: var(--gold); background: rgba(233, 201, 141, 0.12); }
+  .recent-stable { color: var(--gold); background: var(--gold-bg); }
 
   /* ── 공감 카드 ──────────────────────────── */
   .empathy { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
@@ -407,8 +414,8 @@
   .step .kw { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
   .kw span {
     font-size: 11.5px;
-    color: var(--dim);
-    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    background: var(--bg-2);
     border: 1px solid var(--line-soft);
     border-radius: 7px;
     padding: 2px 8px;
@@ -453,8 +460,8 @@
     margin-top: 18px;
     padding: 14px 16px;
     border-radius: 14px;
-    background: linear-gradient(120deg, rgba(233, 201, 141, 0.10), rgba(234, 146, 124, 0.07));
-    border: 1px solid rgba(233, 201, 141, 0.28);
+    background: linear-gradient(120deg, #fdf8ec, #fdf3ee);
+    border: 1px solid var(--gold-line);
     font-size: 13px;
     color: var(--muted);
   }
@@ -475,8 +482,8 @@
   .book-cover {
     width: 100%;
     border-radius: 8px;
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 22px rgba(24, 24, 27, 0.12);
     background: #fdf9f2;
   }
   .book-no {
@@ -509,7 +516,7 @@
     font-size: 13px;
     color: var(--ink);
     background: var(--terra-soft);
-    border: 1px solid rgba(234, 146, 124, 0.32);
+    border: 1px solid var(--terra-line);
     border-radius: 11px;
     padding: 9px 12px;
   }
@@ -530,8 +537,8 @@
   .off {
     font-size: 11.5px;
     font-weight: 800;
-    color: #2b1109;
-    background: var(--gold);
+    color: #6b4e0c;
+    background: #f7e9c4;
     border-radius: 999px;
     padding: 2px 9px;
   }
@@ -540,8 +547,8 @@
     font-size: 12.5px;
     line-height: 1.6;
     color: var(--gold);
-    background: rgba(233, 201, 141, 0.08);
-    border: 1px dashed rgba(233, 201, 141, 0.34);
+    background: var(--gold-bg);
+    border: 1px dashed var(--gold-line);
     border-radius: 11px;
     padding: 10px 12px;
   }
@@ -550,17 +557,17 @@
   .buy-note:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .set {
-    background: linear-gradient(165deg, #2a231e, #211c19 62%);
-    border: 1px solid rgba(233, 201, 141, 0.34);
-    box-shadow: var(--shadow);
+    background: linear-gradient(165deg, #ffffff, #f5faf7 62%);
+    border: 1px solid var(--gold-line);
+    box-shadow: 0 18px 40px rgba(24, 24, 27, 0.09);
   }
   .set .book-no { color: var(--gold); }
   .set-badge {
     display: inline-block;
     font-size: 11px;
     font-weight: 800;
-    color: #2b1109;
-    background: var(--gold);
+    color: #6b4e0c;
+    background: #f7e9c4;
     border-radius: 999px;
     padding: 2px 9px;
     margin-bottom: 6px;
@@ -592,8 +599,8 @@
   .gallery img {
     width: 100%;
     border-radius: 10px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 22px rgba(24, 24, 27, 0.12);
     background: #fdf9f2;
   }
   .gallery figcaption { margin-top: 8px; font-size: 12px; color: var(--dim); text-align: center; }
@@ -603,7 +610,8 @@
   @media (min-width: 640px) { .fit { grid-template-columns: 1fr 1fr; } }
   .fit-box { border-radius: 18px; padding: 18px; border: 1px solid var(--line-soft); background: var(--bg-2); }
   .fit-box h3 { margin: 0 0 10px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
-  .fit-yes { border-color: var(--sage-line); background: rgba(116, 200, 168, 0.05); }
+  .fit-yes { border-color: var(--sage-line); background: #f4faf6; }
+  .fit-no { border-color: var(--terra-line); background: #fdf6f3; }
   .fit-yes h3 { color: var(--sage); }
   .fit-no h3 { color: var(--terra); }
   .fit-box li {
@@ -652,7 +660,7 @@
     margin: 16px 0 0;
     padding: 14px 16px;
     border-left: 3px solid var(--sage);
-    background: rgba(116, 200, 168, 0.06);
+    background: #f4faf6;
     border-radius: 0 12px 12px 0;
     font-family: 'Hahmlet', serif;
     font-size: 15.5px;
@@ -672,8 +680,8 @@
     align-items: flex-start;
     font-size: 12.5px;
     color: var(--gold);
-    background: rgba(233, 201, 141, 0.07);
-    border: 1px dashed rgba(233, 201, 141, 0.3);
+    background: var(--gold-bg);
+    border: 1px dashed var(--gold-line);
     border-radius: 12px;
     padding: 12px 14px;
     line-height: 1.62;
@@ -709,8 +717,8 @@
     text-align: center;
     padding: 34px 20px 32px;
     border-radius: 24px;
-    background: linear-gradient(170deg, #241f1b, #1a1614);
-    border: 1px solid var(--line);
+    background: linear-gradient(170deg, #f4faf6, #ffffff);
+    border: 1px solid var(--sage-line);
   }
   .final h2 { margin-top: 0; }
   .final p { margin-top: 12px; color: var(--muted); font-size: 14px; }
@@ -728,7 +736,7 @@
     display: flex;
     gap: 8px;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(20, 17, 16, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--line-soft);
@@ -746,8 +754,8 @@
     font-weight: 800;
     letter-spacing: -0.01em;
   }
-  .mobile-cta .m1 { background: var(--sage); color: #0f231c; }
-  .mobile-cta .m2 { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .mobile-cta .m1 { background: var(--sage); color: #ffffff; }
+  .mobile-cta .m2 { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
   .mobile-cta small { font-size: 10.5px; font-weight: 700; opacity: 0.78; }
   @media (min-width: 720px) {
     .mobile-cta { display: none; }
@@ -816,7 +824,7 @@
     </p>
 
     <div class="test-list">
-      <a class="test-card" href="boundary.html" style="--c:#ea927c; --c-soft:rgba(234,146,124,0.13)">
+      <a class="test-card" href="boundary.html" style="--c:#b4502f; --c-soft:rgba(180,80,47,0.07)">
         <div class="card-top">
           <span class="num" aria-hidden="true">🫧</span>
           <div class="card-title-wrap">
@@ -835,7 +843,7 @@
         </div>
       </a>
 
-      <a class="test-card" href="burnout.html" style="--c:#7ac0dc; --c-soft:rgba(122,192,220,0.13)">
+      <a class="test-card" href="burnout.html" style="--c:#2a6b8d; --c-soft:rgba(42,107,141,0.07)">
         <div class="card-top">
           <span class="num" aria-hidden="true">🔋</span>
           <div class="card-title-wrap">
@@ -854,7 +862,7 @@
         </div>
       </a>
 
-      <a class="test-card" href="perfectionism.html" style="--c:#c3a2d4; --c-soft:rgba(195,162,212,0.14)">
+      <a class="test-card" href="perfectionism.html" style="--c:#7a4f96; --c-soft:rgba(122,79,150,0.07)">
         <div class="card-top">
           <span class="num" aria-hidden="true">🪞</span>
           <div class="card-title-wrap">
