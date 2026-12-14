@@ -542,6 +542,7 @@
     padding: 10px 12px;
   }
   .buy-note[hidden] { display: none; }
+  .ready[hidden] { display: none; }
   .buy-note:focus { outline: none; }
   .buy-note:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -1547,7 +1548,7 @@
       <div class="guide-row"><b>환불</b><span>디지털 상품 특성상 다운로드 후 환불은 어렵습니다</span></div>
       <div class="guide-row"><b>저작권</b><span>개인 사용 한정 · 2차 배포·재판매 금지</span></div>
     </div>
-    <p class="ready">
+    <p class="ready" id="buy-ready">
       <span aria-hidden="true">🕒</span>
       <span>지금 <b>스마트스토어 상품 등록을 마무리하는 중</b>이에요. 등록이 끝나면 이 페이지의 구매 버튼이 스마트스토어 결제창으로 바로 연결됩니다.</span>
     </p>
@@ -1635,7 +1636,7 @@
       </details>
       <details>
         <summary>결제와 파일 수령은 어떻게 되나요?</summary>
-        <p>스마트스토어에서 결제하시면 PDF 파일을 받으실 수 있습니다. 현재 상품 등록을 마무리하는 중이라, 등록이 끝나면 이 페이지의 구매 버튼이 결제창으로 바로 연결됩니다.</p>
+        <p id="faq-buy">스마트스토어에서 결제하시면 PDF 파일을 받으실 수 있습니다. 현재 상품 등록을 마무리하는 중이라, 등록이 끝나면 이 페이지의 구매 버튼이 결제창으로 바로 연결됩니다.</p>
       </details>
       <details>
         <summary>환불이 되나요?</summary>
@@ -1717,6 +1718,14 @@
         note.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
     });
+
+    // 스토어가 열렸으면 '준비 중' 안내를 숨기고 FAQ 문구를 실제 안내로 교체
+    if (STORE.live) {
+      var readyEl = document.getElementById("buy-ready");
+      if (readyEl) readyEl.hidden = true;
+      var faqBuy = document.getElementById("faq-buy");
+      if (faqBuy) faqBuy.textContent = "스마트스토어에서 결제하시면 다운로드 링크로 PDF 파일을 받으실 수 있습니다. 파일이 열리지 않거나 오류가 있으면 다시 보내 드립니다.";
+    }
 
     // 각 테스트 페이지가 저장해 둔 "최근 결과"를 카드에 표시 (localStorage 사용 불가 시 조용히 건너뜀)
     var map = {
