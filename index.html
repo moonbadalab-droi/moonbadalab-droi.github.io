@@ -498,7 +498,7 @@
     padding: 2px 7px;
   }
   .toc { margin-top: 14px; border-top: 1px solid var(--line-soft); padding-top: 12px; display: grid; gap: 7px; }
-  .toc li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; font-size: 13px; color: var(--muted); }
+  .toc li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; font-size: 13px; color: var(--muted); }
   .toc li b { color: var(--sage); font-size: 12px; font-weight: 800; padding-top: 1px; }
   .highlight {
     margin-top: 12px;
@@ -646,6 +646,30 @@
     padding: 3px 10px;
   }
   .author p { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+  .author-points {
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .author-points li {
+    position: relative;
+    padding-left: 12px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .author-points li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 9px;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: var(--sage);
+    opacity: 0.7;
+  }
   blockquote {
     margin: 16px 0 0;
     padding: 14px 16px;
@@ -944,7 +968,7 @@
   .book-hook { margin-top: 9px; font-size: 16px; line-height: 1.68; }
   .book-meta span { font-size: 12.5px; padding: 3px 8px; }
   .toc { margin-top: 16px; padding-top: 14px; gap: 9px; }
-  .toc li { grid-template-columns: 68px 1fr; gap: 12px; font-size: 15.5px; line-height: 1.65; }
+  .toc li { grid-template-columns: 80px 1fr; gap: 14px; font-size: 15.5px; line-height: 1.65; }
   .toc li b { font-size: 13.5px; }
   .highlight { margin-top: 14px; font-size: 15.5px; line-height: 1.65; padding: 12px 15px; background: var(--surface); border: 1px solid var(--line); }
 
@@ -994,6 +1018,9 @@
   .credits { gap: 7px; margin-top: 16px; }
   .credits span { font-size: 13px; padding: 4px 11px; background: var(--surface); }
   .author p { margin-top: 16px; font-size: 16.5px; line-height: 1.72; }
+  .author-points { margin-top: 16px; gap: 7px; }
+  .author-points li { padding-left: 14px; font-size: 16.5px; line-height: 1.72; }
+  .author-points li::before { top: 11px; width: 4px; height: 4px; }
   blockquote { margin-top: 18px; padding: 16px 18px; font-size: 18px; line-height: 1.62; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--sage); }
 
   /* 구매 안내 */
@@ -1600,11 +1627,12 @@
         <span>청소년상담사 2급</span>
         <span>임상심리사 2급</span>
       </div>
-      <p>
-        상담실에서 만난 이야기를 2030의 일상 언어로 옮겨, 혼자서도 내 마음을 읽고 연습할 수 있는 질문을 만들고 있습니다.
-        좋은 글을 더 읽히기보다, 오늘 한 줄이라도 내 문장으로 남기는 쪽을 택했습니다.
-      </p>
-      <blockquote>“경계를 세우는 건 이기적인 게 아니라, 오래 만나기 위한 겁니다.”</blockquote>
+      <ul class="author-points">
+        <li>상담 현장에서 만난 마음과 관계의 이야기를 일상의 언어로 풀어냅니다.</li>
+        <li>내 감정을 이해하고, 관계 속에서 나를 돌아볼 수 있도록 다양한 질문과 워크북을 만듭니다.</li>
+        <li>읽고 지나치는 데 그치지 않고, 직접 답하고 기록하며 나를 이해하고 변화해 갑니다.</li>
+      </ul>
+      <blockquote>“나를 지키는 경계가 우리를 더 오래 만나게 합니다.”</blockquote>
     </div>
   </section>
 
