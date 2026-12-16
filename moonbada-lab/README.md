@@ -79,7 +79,7 @@ const STORE = {
 ## 배포
 
 GitHub Pages: `moonbadalab-droid/moonbadalab-droid.github.io` → Settings → Pages → Branch `main` / `/root`
-공개 주소: https://moonbadalab-droid.github.io/
+공개 주소: https://moonbadalab-droid.github.io/ (실제 파일은 `moonbada-lab/` 폴더, 루트의 html은 이 폴더로 넘겨주는 주소 유지용)
 
 ## 검사
 
