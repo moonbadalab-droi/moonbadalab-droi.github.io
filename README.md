@@ -78,8 +78,8 @@ const STORE = {
 
 ## 배포
 
-GitHub Pages: `moonbadalab-droi/moonbadalab-droi.github.io` → Settings → Pages → Branch `main` / `/root`
-공개 주소: https://moonbadalab-droi.github.io/
+GitHub Pages: `moonbadalab-droid/moonbadalab-droid.github.io` → Settings → Pages → Branch `main` / `/root`
+공개 주소: https://moonbadalab-droid.github.io/
 
 ## 검사
 
