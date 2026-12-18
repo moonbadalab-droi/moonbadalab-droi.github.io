@@ -60,9 +60,11 @@ const STORE = {
 └── assets/
     ├── otter.png       ← 수달 소장님 (히어로 · 저자 소개)
     ├── og-image.png    ← 링크 공유 미리보기 이미지 (1200×630, v9)
-    └── books/
-        ├── b1-cover.jpg · b2-cover.jpg · b3-cover.jpg  ← 워크북 표지 (780×1102)
-        └── b1-page.jpg · b2-page.jpg · b3-page.jpg      ← 본문 미리보기 (700×989)
+    ├── books/
+    │   ├── b1-cover.jpg · b2-cover.jpg · b3-cover.jpg  ← 워크북 표지·썸네일 (1080×1080, 2026-12-19)
+    │   ├── set-covers.jpg                               ← 3종 합본 표지·썸네일 (1080×1080, 2026-12-19)
+    │   └── b1-page.jpg · b2-page.jpg · b3-page.jpg      ← 본문 미리보기 (700×989)
+    └── thumbs/          ← 썸네일 PNG 4종 (1000×1000, 사이트에서는 books/ JPG를 사용)
 ```
 
 ## 이미 반영된 사항
