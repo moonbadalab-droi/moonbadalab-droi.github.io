@@ -9,6 +9,15 @@
 <meta name="theme-color" content="#f8f5ee">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
+<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7D7G8LSTXD');
+</script>
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
@@ -614,6 +623,9 @@ function showResult() {
   const maxPct = Math.round((netTop / netMax) * 100);
   const isStable = netTop <= 0 || maxPct <= 25;
   const t = isStable ? STABLE : TYPES[topKey];
+  if (typeof gtag === "function") {
+    gtag("event", "test_complete", { test_name: "burnout", result_type: isStable ? "stable" : topKey });
+  }
 
   try {
     localStorage.setItem("mgb_result_burnout", JSON.stringify({
@@ -671,6 +683,7 @@ function showResult() {
 }
 
 $("btn-start").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pickToken++; renderQ(); show("view-quiz"); };
+$("btn-start").addEventListener("click", () => { if (typeof gtag === "function") gtag("event", "test_start", { test_name: "burnout" }); });
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
