@@ -1166,6 +1166,7 @@
   }
 
   /* 워크북 섹션은 다시 밝은 미색 배경 + 순백 카드 */
+  #tests, #for-who, #how, #workbooks, #book1, #book2, #book3, #set { scroll-margin-top: 76px; }
   #workbooks { padding: 62px 0 30px; background: transparent; }
   .wk-in { max-width: 800px; margin: 0 auto; padding: 0 20px; }
   @media (max-width: 460px) {
@@ -1795,6 +1796,19 @@
       };
       window.addEventListener("scroll", toggleCta, { passive: true });
       toggleCta();
+    }
+
+    // 모바일·인앱 브라우저에서 다른 페이지 → #workbooks / #book1~3 진입 시 위치 재보정
+    if (window.location.hash) {
+      var alignHash = function () {
+        var id = window.location.hash.slice(1);
+        var target = id ? document.getElementById(id) : null;
+        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+      };
+      window.addEventListener("load", function () {
+        alignHash();
+        setTimeout(alignHash, 180);
+      });
     }
   })();
 </script>
