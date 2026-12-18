@@ -561,6 +561,14 @@
     box-shadow: 0 18px 40px rgba(24, 24, 27, 0.09);
   }
   .set .book-no { color: var(--gold); }
+  .set-covers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 2vw, 14px);
+    margin-bottom: 16px;
+  }
+  .set-covers .book-cover { width: 100%; }
+  .set .book-top { grid-template-columns: 1fr; gap: 0; }
   .set-badge {
     display: inline-block;
     font-size: 11px;
@@ -1518,8 +1526,12 @@
 
     <!-- 3종 합본 -->
     <article class="book set" id="set">
+      <div class="set-covers" role="group" aria-label="1~3호 워크북 표지 3종">
+        <img class="book-cover" src="assets/books/b1-cover.jpg?v=20261219b" alt="1호 4주 바운더리 워크북 표지" width="864" height="1152" loading="lazy">
+        <img class="book-cover" src="assets/books/b2-cover.jpg?v=20261219b" alt="2호 14일 번아웃 리셋 워크북 표지" width="864" height="1152" loading="lazy">
+        <img class="book-cover" src="assets/books/b3-cover.jpg?v=20261219b" alt="3호 14일 완벽주의 내려놓기 노트 표지" width="864" height="1152" loading="lazy">
+      </div>
       <div class="book-top">
-        <img class="book-cover" src="assets/books/set-covers.jpg?v=20261219c" alt="1~3호 워크북 3종 합본 표지" width="900" height="1200" loading="lazy">
         <div>
           <span class="set-badge">세 권을 한 번에</span>
           <div class="book-no">3종 합본 · PDF 3개</div>
